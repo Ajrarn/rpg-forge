@@ -15,6 +15,7 @@ disciplines = [ ]
 [template]
 path = "template"
 entrypoint = "main.typ"
+thumbnail = "tests/visual/components/ref/1.png"
 # thumbnail = "thumbnail.png"  # required before publishing on Typst Universe
 
 [tool.tytanic.default]
