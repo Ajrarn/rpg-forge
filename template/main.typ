@@ -1,4 +1,4 @@
-#import "@preview/rpg-forge:0.1.0": *
+#import "@local/rpg-forge:0.1.0": *
 
 #show: book.with(
   theme: themes.plain,
