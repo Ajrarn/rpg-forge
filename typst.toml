@@ -1,5 +1,11 @@
 [package]
-  name = "rpg-forge"
-  version = "0.1.0"
-  entrypoint = "main.typ"
-  
+name = "rpg-forge"
+version = "0.1.0"
+entrypoint = "lib/main.typ"
+categories = [ ]
+disciplines = [ ]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "tests/visual/components/ref/1.png"
