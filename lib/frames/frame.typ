@@ -11,7 +11,8 @@
 //   fill, stroke, radius, inset : as for `block`
 //   inner-stroke : a second border inside the first one (double frame), or none
 //   inner-gap    : space between the two borders
-//   background   : content stretched behind the whole frame (e.g. an SVG texture), or none
+//   background   : content stretched behind the whole frame (e.g. an SVG texture), or none.
+//                  A frame with a background is never split across columns or pages.
 //   corners      : content drawn in the top-left corner and mirrored in the other
 //                  three (ornaments), or none
 //   corner-size  : size of each corner ornament
@@ -21,6 +22,7 @@
 //   title-font   : font of the title
 //   title-align  : alignment of the title
 //   title-case   : none or "upper"
+//   title-prefix : content shown before the title (e.g. "// "), or none
 //   breakable    : whether the frame may be split across columns or pages
 //   spacing      : space above and below the frame
 //
@@ -43,6 +45,7 @@
   title-font: theme.fonts.heading,
   title-align: start,
   title-case: none,
+  title-prefix: none,
   breakable: true,
   spacing: 1em,
 )
@@ -73,7 +76,10 @@
   (bottom + right, -100%, -100%),
 )
 
-#let _title(s, title) = if s.title-case == "upper" { upper(title) } else { title }
+#let _title(s, title) = {
+  let title = if s.title-prefix != none { [#s.title-prefix#title] } else { title }
+  if s.title-case == "upper" { upper(title) } else { title }
+}
 
 // Draws `body` in the frame `name` of `theme`, with an optional `title`.
 #let frame(theme, name, title: none, accent: auto, body) = {
@@ -99,18 +105,19 @@
       above: 0pt, below: 0pt, breakable: s.breakable, inner))
   }
 
-  block(
+  // `bg-height`: height of the stretched background, or none.
+  let framed(bg-height) = block(
     width: 100%,
     fill: s.fill,
     stroke: s.stroke,
     radius: s.radius,
     clip: true,
-    breakable: s.breakable,
+    breakable: s.breakable and bg-height == none,
     above: s.spacing,
     below: s.spacing,
     {
-      if s.background != none {
-        place(top + left, block(width: 100%, height: 100%, s.background))
+      if bg-height != none {
+        place(top + left, block(width: 100%, height: bg-height, s.background))
       }
       inner
       if s.corners != none {
@@ -121,4 +128,13 @@
       }
     },
   )
+
+  if s.background == none {
+    framed(none)
+  } else {
+    // The background needs the height of the frame: measure the content first.
+    // A frame with a background is therefore never split across columns or pages.
+    block(above: s.spacing, below: s.spacing,
+      layout(size => framed(measure(inner, width: size.width).height)))
+  }
 }

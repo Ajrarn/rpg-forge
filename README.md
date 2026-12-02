@@ -2,7 +2,7 @@
 
 Themed layouts for tabletop RPG supplements, scenarios and game master screens, in your language.
 
-> **Work in progress** — milestone M2 (ornamented frames, fantasy theme). See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
+> **Work in progress** — milestone M3 (cyberpunk theme). See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
 
 ## Quick start
 
@@ -47,6 +47,10 @@ Supported dice: `dX`, `NdX` (`1d6`, `2d6`, `d100`…) and `d66`. See [examples/c
 |---|---|---|
 | `themes.plain` | Sober, no image, cheap to print | Embedded in Typst |
 | `themes.fantasy` | Parchment, oxblood and gold, ornamented frames and page border | [Cinzel](https://fonts.google.com/specimen/Cinzel), [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) |
+| `themes.cyberpunk` | Dark page with a grid, neon cyan and magenta, chamfered panels, HUD brackets | [Orbitron](https://fonts.google.com/specimen/Orbitron), [Rajdhani](https://fonts.google.com/specimen/Rajdhani), [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans), [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) |
+
+The cyberpunk page is dark and uses a lot of ink. For a light print version:
+`customize(themes.cyberpunk, (colors: (paper: white, ink: black, table-stripe: luma(235))))`.
 
 A Typst package cannot ship fonts: install them on your computer, or upload them
 to your project on typst.app. Missing fonts fall back to the fonts embedded in Typst.

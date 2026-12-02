@@ -3,15 +3,10 @@
 // Fonts (free, SIL Open Font License): Cinzel, Cinzel Decorative, EB Garamond.
 // When they are missing, Typst falls back to the embedded fonts.
 
-// Loads an SVG ornament of this theme, recoloured with `color`
-// (the SVG files use "#COLOR" and "#PAPER" as placeholders).
-#let ornament(name, color, paper: white, ..args) = image(
-  bytes(read("assets/" + name + ".svg")
-    .replace("#COLOR", color.to-hex())
-    .replace("#PAPER", paper.to-hex())),
-  format: "svg",
-  ..args,
-)
+#import "../ornament.typ": recolor-svg
+
+// Loads an SVG ornament of this theme, recoloured with `color`.
+#let ornament(name, color, ..args) = recolor-svg(read("assets/" + name + ".svg"), color, ..args)
 
 #let _paper(theme) = if theme.colors.paper == none { white } else { theme.colors.paper }
 

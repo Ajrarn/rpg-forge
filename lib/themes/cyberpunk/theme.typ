@@ -1,0 +1,149 @@
+// "cyberpunk": dark page, neon cyan and magenta, angular panels and HUD brackets.
+//
+// Fonts (free, SIL Open Font License): Orbitron (titles), Rajdhani (headings),
+// IBM Plex Sans (body), Share Tech Mono (monospace).
+// When they are missing, Typst falls back to other fonts.
+//
+// Printing: the dark page uses a lot of ink. For a light version, use e.g.
+//   customize(themes.cyberpunk, (colors: (paper: white, ink: black, table-stripe: luma(235))))
+#import "../ornament.typ": recolor-svg
+
+#let ornament(name, color, ..args) = recolor-svg(read("assets/" + name + ".svg"), color, ..args)
+
+#let _paper(theme) = if theme.colors.paper == none { white } else { theme.colors.paper }
+
+// A panel with the top-right and bottom-left corners cut off, drawn to the
+// size of its container. Used as a frame `background`.
+#let chamfer(fill: none, stroke: none, cut: 9pt) = layout(size => {
+  let (w, h) = (size.width, size.height)
+  let m = 0.5pt // keeps the stroke inside the clipped frame
+  polygon(fill: fill, stroke: stroke,
+    (m, m), (w - cut, m), (w - m, cut), (w - m, h - m), (cut, h - m), (m, h - cut))
+})
+
+// Page: dark fill, faint grid, HUD marks in the corners and a side label.
+#let _page-background(theme) = {
+  let colors = theme.colors
+  let line-color = colors.primary.transparentize(92%)
+  let grid-cell = 18pt
+  place(rect(width: 100%, height: 100%, stroke: none,
+    fill: tiling(size: (grid-cell, grid-cell), {
+      place(line(start: (0pt, 0pt), end: (grid-cell, 0pt), stroke: 0.4pt + line-color))
+      place(line(start: (0pt, 0pt), end: (0pt, grid-cell), stroke: 0.4pt + line-color))
+    })))
+  let edge = 0.9cm
+  let size = 1.1cm
+  for (alignment, sx, sy, dx, dy) in (
+    (top + left, 100%, 100%, edge, edge),
+    (top + right, -100%, 100%, -edge, edge),
+    (bottom + left, 100%, -100%, edge, -edge),
+    (bottom + right, -100%, -100%, -edge, -edge),
+  ) {
+    place(alignment, dx: dx, dy: dy, box(width: size, height: size,
+      scale(x: sx, y: sy, ornament("bracket", colors.primary, width: 100%))))
+  }
+  // Vertical magenta bar with a technical label on the outer edge.
+  place(left + horizon, dx: 0.45cm, rect(width: 2.5pt, height: 35%, fill: colors.secondary, stroke: none))
+  place(left + horizon, dx: 0.62cm, rotate(-90deg, reflow: true,
+    text(font: theme.fonts.mono, size: 6pt, fill: colors.muted, tracking: 0.2em, "SYS//DATA-LINK  ▮▮▮▯▯")))
+}
+
+// Headings: level 1 in capitals with a neon gradient rule, level 2 with a "> " prompt.
+#let _heading(theme, it) = {
+  let colors = theme.colors
+  if it.level == 1 {
+    block(width: 100%, above: 1.8em, below: 1em, sticky: true, {
+      text(fill: colors.secondary, "▌")
+      text(tracking: 0.08em, upper(it.body))
+      v(0.15em, weak: true)
+      rect(width: 100%, height: 1.5pt, stroke: none,
+        fill: gradient.linear(colors.primary, colors.secondary))
+    })
+  } else if it.level == 2 {
+    block(above: 1.4em, below: 0.7em, sticky: true, {
+      text(fill: colors.secondary, font: theme.fonts.mono, "> ")
+      it.body
+    })
+  } else {
+    it
+  }
+}
+
+#let cyberpunk = (
+  name: "cyberpunk",
+  fonts: (
+    body: ("IBM Plex Sans", "Arial", "Libertinus Serif"),
+    heading: ("Rajdhani", "Orbitron", "Arial", "DejaVu Sans Mono"),
+    display: ("Orbitron", "Rajdhani", "DejaVu Sans Mono"),
+    mono: ("Share Tech Mono", "DejaVu Sans Mono"),
+  ),
+  sizes: (
+    body: 9.5pt,
+    title: 30pt,
+    subtitle: 13pt,
+    h1: 18pt,
+    h2: 13pt,
+    h3: 11pt,
+  ),
+  colors: (
+    ink: rgb("#d6deef"),
+    paper: rgb("#0b0e1a"),
+    primary: rgb("#00e1ff"),     // neon cyan
+    on-primary: rgb("#0b0e1a"),
+    secondary: rgb("#ff2bd6"),   // neon magenta
+    accent: rgb("#ffd400"),      // warning yellow
+    muted: rgb("#7a86a8"),
+    table-stripe: rgb("#151b31"),
+  ),
+  page: (
+    background: _page-background,
+    margin: (x: 2cm, top: 2.4cm, bottom: 2.4cm),
+    column-gutter: 0.8cm,
+    header-rule: true,
+  ),
+  frames: (
+    callout: (theme, accent) => (
+      fill: none,
+      stroke: none,
+      radius: 0pt,
+      background: chamfer(fill: theme.colors.table-stripe, stroke: 0.9pt + accent),
+      inset: (x: 10pt, y: 8pt),
+      title-style: "inline",
+      title-fill: accent,
+      title-font: theme.fonts.mono,
+      title-case: "upper",
+      title-prefix: "// ",
+    ),
+    sidebar: (theme, accent) => (
+      fill: theme.colors.primary.transparentize(94%),
+      stroke: none,
+      radius: 0pt,
+      inset: (x: 12pt, y: 10pt),
+      corners: ornament("bracket", theme.colors.primary, width: 100%),
+      corner-size: 12pt,
+      title-style: "inline",
+      title-fill: theme.colors.primary,
+      title-case: "upper",
+    ),
+    read-aloud: (theme, accent) => (
+      fill: gradient.linear(theme.colors.secondary.transparentize(78%), theme.colors.secondary.transparentize(100%)),
+      stroke: (left: 3pt + theme.colors.secondary),
+      radius: 0pt,
+      inset: (x: 10pt, y: 8pt),
+    ),
+    stat-block: (theme, accent) => (
+      fill: none,
+      stroke: none,
+      radius: 0pt,
+      background: chamfer(fill: theme.colors.table-stripe, stroke: 0.9pt + theme.colors.primary, cut: 12pt),
+      inset: (x: 10pt, y: 8pt),
+      breakable: false,
+    ),
+  ),
+  ornaments: (
+    heading-rule: false,
+  ),
+  components: (
+    heading: _heading,
+  ),
+)

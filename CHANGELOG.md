@@ -13,3 +13,6 @@
   centred and upper-case titles.
 - Themes can draw their own headings (`components.heading`) and page background (`page.background` as a function).
 - `fantasy` theme: parchment page with a gold border, ornamented frames, centred level-1 headings with a flourish.
+- Frames: `title-prefix`; stretched backgrounds get the measured height of the frame.
+- Shared `recolor-svg` helper for theme ornaments.
+- `cyberpunk` theme: dark grid page with HUD marks, chamfered panels, neon headings with a gradient rule.
