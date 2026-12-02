@@ -72,8 +72,8 @@
 #let cyberpunk = (
   name: "cyberpunk",
   fonts: (
-    body: ("IBM Plex Sans", "Arial", "Libertinus Serif"),
-    heading: ("Rajdhani", "Orbitron", "Arial", "DejaVu Sans Mono"),
+    body: ("IBM Plex Sans", "Libertinus Serif"),
+    heading: ("Rajdhani", "Orbitron", "DejaVu Sans Mono"),
     display: ("Orbitron", "Rajdhani", "DejaVu Sans Mono"),
     mono: ("Share Tech Mono", "DejaVu Sans Mono"),
   ),

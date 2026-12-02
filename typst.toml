@@ -9,7 +9,7 @@ description = "Themed layouts for tabletop RPG supplements, scenarios and game m
 keywords = [ "rpg", "tabletop", "role-playing", "scenario", "game master", "theme" ]
 categories = [ "layout", "book", "fun" ]
 compiler = "0.15.0"
-exclude = [ ".gitignore", "tests", "docs", ".idea" ]
+exclude = [ ".gitignore", "tests", "docs", ".idea", "fonts" ]
 disciplines = [ ]
 
 [template]

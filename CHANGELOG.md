@@ -16,3 +16,4 @@
 - Frames: `title-prefix`; stretched backgrounds get the measured height of the frame.
 - Shared `recolor-svg` helper for theme ornaments.
 - `cyberpunk` theme: dark grid page with HUD marks, chamfered panels, neon headings with a gradient rule.
+- Theme fonts in `fonts/` (OFL), used by the tests and typst.app; excluded from the package.

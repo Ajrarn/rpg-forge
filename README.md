@@ -55,6 +55,9 @@ The cyberpunk page is dark and uses a lot of ink. For a light print version:
 A Typst package cannot ship fonts: install them on your computer, or upload them
 to your project on typst.app. Missing fonts fall back to the fonts embedded in Typst.
 
+The repository contains these fonts in [fonts/](fonts/) (static TTF, Latin subset,
+each family with its `OFL.txt` license). They are not part of the published package.
+
 ### Customising a theme
 
 ```typst
@@ -70,7 +73,15 @@ Override or add labels with `custom-i18n: (fr: (contents: "Table des matières")
 
 ## Development
 
-Tests use [tytanic](https://github.com/typst-community/tytanic): `tt run`.
+Tests use [tytanic](https://github.com/typst-community/tytanic) with the fonts of the repository:
+
+```bash
+tt run --font-path fonts
+```
+
+To compile a file by hand: `typst compile --root . --font-path fonts file.typ`
+(or set `TYPST_FONT_PATHS=fonts`). Visual references are rendered with these fonts
+and the embedded ones only, never with system fonts, so they are the same on every machine.
 
 ## License
 
