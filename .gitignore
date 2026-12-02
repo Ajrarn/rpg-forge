@@ -1,1 +1,7 @@
 .idea
+.DS_Store
+*.pdf
+
+# tytanic (temporary test files)
+tests/**/out/
+tests/**/diff/

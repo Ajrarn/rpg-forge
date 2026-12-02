@@ -9,3 +9,7 @@
   `reference-table`, `random-table` (computed dice ranges for dX, NdX, d100, d66).
 - Frame engine (`theme.frames`) and per-theme component overrides (`theme.components`).
 - Plain tables follow the theme (striped rows).
+- Frames: double borders (`inner-stroke`), stretched `background`, mirrored corner ornaments (`corners`),
+  centred and upper-case titles.
+- Themes can draw their own headings (`components.heading`) and page background (`page.background` as a function).
+- `fantasy` theme: parchment page with a gold border, ornamented frames, centred level-1 headings with a flourish.

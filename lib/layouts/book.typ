@@ -62,13 +62,19 @@
     margin: theme.page.margin,
     columns: columns,
     fill: colors.paper,
-    background: theme.page.background,
+    // A theme may give a function (theme => content) to follow `customize`.
+    background: {
+      let bg = theme.page.background
+      if type(bg) == function { bg(theme) } else { bg }
+    },
     header: context {
       if title != none {
         set text(size: 0.8em, fill: colors.muted)
         align(end, title)
-        v(-0.6em)
-        line(length: 100%, stroke: 0.4pt + colors.muted)
+        if theme.page.at("header-rule", default: true) {
+          v(-0.6em)
+          line(length: 100%, stroke: 0.4pt + colors.muted)
+        }
       }
     },
     footer: context {
@@ -98,6 +104,10 @@
     stroke: if theme.ornaments.at("heading-rule", default: false) { (bottom: 0.7pt + colors.primary) },
     it.body,
   )
+  // A theme can draw its own headings: components: (heading: (theme, it) => ...).
+  // The set rules above (font, colour, size) still apply.
+  let custom-heading = theme.at("components", default: (:)).at("heading", default: none)
+  show heading: it => if custom-heading != none { custom-heading(theme, it) } else { it }
 
   set-language(lang)
   if custom-i18n != none { update-translation(custom-i18n) }

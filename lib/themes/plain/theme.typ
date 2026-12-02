@@ -31,6 +31,7 @@
     background: none,        // content drawn behind every page, or none
     margin: (x: 2cm, top: 2.5cm, bottom: 2.5cm),
     column-gutter: 0.8cm,
+    header-rule: true,       // thin line under the running title
   ),
   // Frame settings by usage: see frames/frame.typ. Functions follow `customize`.
   frames: (

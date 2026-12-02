@@ -9,22 +9,40 @@
 //
 // Settings:
 //   fill, stroke, radius, inset : as for `block`
-//   title-style : "bar" (coloured band at the top) or "inline" (coloured title text)
-//   title-fill  : colour of the band ("bar") or of the title text ("inline")
-//   title-ink   : colour of the title text on the band ("bar")
-//   title-font  : font of the title
-//   breakable   : whether the frame may be split across columns or pages
-//   spacing     : space above and below the frame
+//   inner-stroke : a second border inside the first one (double frame), or none
+//   inner-gap    : space between the two borders
+//   background   : content stretched behind the whole frame (e.g. an SVG texture), or none
+//   corners      : content drawn in the top-left corner and mirrored in the other
+//                  three (ornaments), or none
+//   corner-size  : size of each corner ornament
+//   title-style  : "bar" (coloured band at the top) or "inline" (coloured title text)
+//   title-fill   : colour of the band ("bar") or of the title text ("inline")
+//   title-ink    : colour of the title text on the band ("bar")
+//   title-font   : font of the title
+//   title-align  : alignment of the title
+//   title-case   : none or "upper"
+//   breakable    : whether the frame may be split across columns or pages
+//   spacing      : space above and below the frame
+//
+// Fixed corners + patterned edges (a "nine-slice" frame) are obtained with
+// `corners` and a `stroke` whose paint is a `tiling`.
 
 #let default-frame(theme, accent) = (
   fill: none,
   stroke: 0.6pt + accent,
   radius: 2pt,
   inset: (x: 8pt, y: 6pt),
+  inner-stroke: none,
+  inner-gap: 2.5pt,
+  background: none,
+  corners: none,
+  corner-size: 14pt,
   title-style: "bar",
   title-fill: accent,
   title-ink: theme.colors.on-primary,
   title-font: theme.fonts.heading,
+  title-align: start,
+  title-case: none,
   breakable: true,
   spacing: 1em,
 )
@@ -47,11 +65,39 @@
   default-frame(theme, accent) + style
 }
 
+// The four corners: alignment and mirroring of the top-left ornament.
+#let _corners = (
+  (top + left, 100%, 100%),
+  (top + right, -100%, 100%),
+  (bottom + left, 100%, -100%),
+  (bottom + right, -100%, -100%),
+)
+
+#let _title(s, title) = if s.title-case == "upper" { upper(title) } else { title }
+
 // Draws `body` in the frame `name` of `theme`, with an optional `title`.
 #let frame(theme, name, title: none, accent: auto, body) = {
   let s = resolve-frame(theme, name, accent: accent)
   let has-bar = title != none and s.title-style == "bar"
   let has-inline = title != none and s.title-style == "inline"
+
+  let inner = {
+    if has-bar {
+      block(width: 100%, fill: s.title-fill, inset: s.inset, above: 0pt, below: 0pt, sticky: true,
+        align(s.title-align, text(font: s.title-font, fill: s.title-ink, weight: "bold", _title(s, title))))
+    }
+    block(width: 100%, inset: s.inset, above: 0pt, below: 0pt, breakable: s.breakable, {
+      if has-inline {
+        block(width: 100%, below: 0.6em, sticky: true,
+          align(s.title-align, text(font: s.title-font, fill: s.title-fill, weight: "bold", size: 1.1em, _title(s, title))))
+      }
+      body
+    })
+  }
+  if s.inner-stroke != none {
+    inner = pad(s.inner-gap, block(width: 100%, stroke: s.inner-stroke, radius: s.radius,
+      above: 0pt, below: 0pt, breakable: s.breakable, inner))
+  }
 
   block(
     width: 100%,
@@ -63,17 +109,16 @@
     above: s.spacing,
     below: s.spacing,
     {
-      if has-bar {
-        block(width: 100%, fill: s.title-fill, inset: s.inset, above: 0pt, below: 0pt, sticky: true,
-          text(font: s.title-font, fill: s.title-ink, weight: "bold", title))
+      if s.background != none {
+        place(top + left, block(width: 100%, height: 100%, s.background))
       }
-      block(width: 100%, inset: s.inset, above: 0pt, below: 0pt, {
-        if has-inline {
-          block(below: 0.6em, sticky: true,
-            text(font: s.title-font, fill: s.title-fill, weight: "bold", size: 1.1em, title))
+      inner
+      if s.corners != none {
+        for (alignment, sx, sy) in _corners {
+          place(alignment, box(width: s.corner-size, height: s.corner-size,
+            scale(x: sx, y: sy, s.corners)))
         }
-        body
-      })
+      }
     },
   )
 }

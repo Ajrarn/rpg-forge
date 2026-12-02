@@ -2,7 +2,7 @@
 
 Themed layouts for tabletop RPG supplements, scenarios and game master screens, in your language.
 
-> **Work in progress** — milestone M1 (main components). See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
+> **Work in progress** — milestone M2 (ornamented frames, fantasy theme). See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
 
 ## Quick start
 
@@ -40,6 +40,16 @@ Themed layouts for tabletop RPG supplements, scenarios and game master screens, 
 ```
 
 Supported dice: `dX`, `NdX` (`1d6`, `2d6`, `d100`…) and `d66`. See [examples/components.typ](examples/components.typ).
+
+### Themes
+
+| Theme | Look | Fonts (free, OFL) |
+|---|---|---|
+| `themes.plain` | Sober, no image, cheap to print | Embedded in Typst |
+| `themes.fantasy` | Parchment, oxblood and gold, ornamented frames and page border | [Cinzel](https://fonts.google.com/specimen/Cinzel), [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) |
+
+A Typst package cannot ship fonts: install them on your computer, or upload them
+to your project on typst.app. Missing fonts fall back to the fonts embedded in Typst.
 
 ### Customising a theme
 
