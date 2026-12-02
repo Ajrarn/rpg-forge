@@ -1,0 +1,63 @@
+# rpg-forge
+
+Themed layouts for tabletop RPG supplements, scenarios and game master screens, in your language.
+
+> **Work in progress** — milestone M1 (main components). See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
+
+## Quick start
+
+```typst
+#import "@preview/rpg-forge:0.1.0": *
+
+#show: book.with(
+  theme: themes.plain,
+  title: "My Scenario",
+  authors: ("Myself",),
+  lang: "en",
+  columns: 2,
+  toc: true,
+)
+
+= Introduction
+...
+```
+
+### Components
+
+```typst
+#read-aloud[A cold mist rises from the graveyard…]
+#callout(title: "Optional rule", kind: "rule")[...]   // kinds: note, tip, warning, rule
+#sidebar(title: "Legend")[...]
+
+#npc(name: "Velka", role: "Necromancer",
+  stats: (STR: 8, INT: 17), traits: ("Cunning",))[Notes…]
+#stat-block(name: "Giant rat", stats: (HP: 7), fields: (Attack: [Bite, 1d4]))
+
+// Dice ranges are computed; (weight, result) covers several faces.
+#random-table(dice: "1d6", title: "Encounters",
+  ("Rats", "Skeleton", (2, "Nothing"), "Ghoul", "The lich"))
+#reference-table(title: "Difficulties", header: ("DC", "Task"), [10], [Easy], [15], [Hard])
+```
+
+Supported dice: `dX`, `NdX` (`1d6`, `2d6`, `d100`…) and `d66`. See [examples/components.typ](examples/components.typ).
+
+### Customising a theme
+
+```typst
+#show: book.with(
+  theme: customize(themes.plain, (colors: (primary: rgb("#2a4d14")))),
+)
+```
+
+### Languages
+
+Labels follow `lang` (or `text.lang`), with English as fallback. Built-in: `en`, `fr`.
+Override or add labels with `custom-i18n: (fr: (contents: "Table des matières"))`.
+
+## Development
+
+Tests use [tytanic](https://github.com/typst-community/tytanic): `tt run`.
+
+## License
+
+MIT
