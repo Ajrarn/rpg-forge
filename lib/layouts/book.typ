@@ -1,9 +1,8 @@
 #import "../themes/plain/theme.typ": plain
-#import "../theme/state.typ": set-theme
-#import "../i18n/i18n.typ": set-language, update-translation, translate, format-numbering
+#import "../i18n/i18n.typ": translate, format-numbering
 #import "../utils.typ": join-names
 #import "../checks/check-book.typ": check-book
-#import "../components/tables.typ": table-style
+#import "common.typ": themed-document, page-background
 
 // Places `body` across all the columns of the page, at the top or bottom of
 // the current page (a float). Useful for wide tables or maps in a 2-column book.
@@ -63,10 +62,7 @@
     columns: columns,
     fill: colors.paper,
     // A theme may give a function (theme => content) to follow `customize`.
-    background: {
-      let bg = theme.page.background
-      if type(bg) == function { bg(theme) } else { bg }
-    },
+    background: page-background(theme),
     header: context {
       if title != none {
         set text(size: 0.8em, fill: colors.muted)
@@ -84,34 +80,7 @@
   )
   set std.columns(gutter: theme.page.column-gutter)
 
-  set text(font: theme.fonts.body, size: theme.sizes.body, fill: colors.ink)
-  set text(lang: lang) if lang != none
-  set par(justify: true, leading: 0.6em, spacing: 0.9em)
-  show raw: set text(font: theme.fonts.mono)
-
-  // Plain tables get the theme look (striped rows, no lines).
-  set table(..table-style(theme))
-
-  // Headings
-  show heading: set text(font: theme.fonts.heading, fill: colors.primary)
-  show heading: set par(justify: false)
-  show heading.where(level: 1): set text(size: theme.sizes.h1)
-  show heading.where(level: 2): set text(size: theme.sizes.h2)
-  show heading.where(level: 3): set text(size: theme.sizes.h3, fill: colors.secondary)
-  show heading.where(level: 1): it => block(
-    width: 100%, above: 1.6em, below: 1em, sticky: true,
-    inset: (bottom: 0.25em),
-    stroke: if theme.ornaments.at("heading-rule", default: false) { (bottom: 0.7pt + colors.primary) },
-    it.body,
-  )
-  // A theme can draw its own headings: components: (heading: (theme, it) => ...).
-  // The set rules above (font, colour, size) still apply.
-  let custom-heading = theme.at("components", default: (:)).at("heading", default: none)
-  show heading: it => if custom-heading != none { custom-heading(theme, it) } else { it }
-
-  set-language(lang)
-  if custom-i18n != none { update-translation(custom-i18n) }
-  set-theme(theme)
+  show: themed-document.with(theme, lang: lang, custom-i18n: custom-i18n)
 
   if title-page {
     _title-page(theme, title, subtitle, authors, date)

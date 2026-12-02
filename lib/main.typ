@@ -3,6 +3,7 @@
 
 // Layouts
 #import "layouts/book.typ": book, full-width
+#import "layouts/gm-screen.typ": gm-screen, panel, cell
 
 // Components
 #import "components/boxes.typ": callout, sidebar, read-aloud

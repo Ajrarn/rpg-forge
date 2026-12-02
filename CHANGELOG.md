@@ -17,3 +17,6 @@
 - Shared `recolor-svg` helper for theme ornaments.
 - `cyberpunk` theme: dark grid page with HUD marks, chamfered panels, neon headings with a gradient rule.
 - Theme fonts in `fonts/` (OFL), used by the tests and typst.app; excluded from the package.
+- `gm-screen` layout: one landscape A4 page per `panel`, grid of `cell`s (`colspan`, `rowspan`, `x`, `y`, `title`),
+  expected number of `panels`, `debug` mode (grid tracks, overflowing cells, panel count). Margin from `page.screen-margin`.
+- Layouts share their text, table and heading styles (`layouts/common.typ`).

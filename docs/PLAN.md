@@ -239,11 +239,11 @@ Mêmes conventions que fancy-cookbook, avec **tytanic** :
 
 ## 11. Jalons
 
-1. **M0 — Squelette** : `typst.toml`, arborescence, i18n (en/fr), état du thème, fonction de fusion, thème `plain`, layout `book` minimal.
-2. **M1 — Composants ★★★** dans le thème `plain`, avec leurs tests.
-3. **M2 — Prototype des cadres** (nine-slice et SVG) puis thème `fantasy`.
-4. **M3 — Thème `cyberpunk`**, pour vérifier que l'abstraction tient avec un style opposé.
-5. **M4 — Layout `gm-screen`** et mode debug.
+1. **M0 — Squelette** : `typst.toml`, arborescence, i18n (en/fr), état du thème, fonction de fusion, thème `plain`, layout `book` minimal. ✅
+2. **M1 — Composants ★★★** dans le thème `plain`, avec leurs tests. ✅
+3. **M2 — Prototype des cadres** (nine-slice et SVG) puis thème `fantasy`. ✅
+4. **M3 — Thème `cyberpunk`**, pour vérifier que l'abstraction tient avec un style opposé. ✅
+5. **M4 — Layout `gm-screen`** et mode debug. ✅
 6. **M5 — Composants ★★**, README, modèle de départ, exemples, première version taguée (v0.1.0).
 7. Ensuite : autres thèmes, formats, options pour l'imprimeur, publication sur Typst Universe.
 

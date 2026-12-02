@@ -2,7 +2,7 @@
 
 Themed layouts for tabletop RPG supplements, scenarios and game master screens, in your language.
 
-> **Work in progress** — milestone M3 (cyberpunk theme). See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
+> **Work in progress** — milestone M4 (game-master screen). See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
 
 ## Quick start
 
@@ -40,6 +40,28 @@ Themed layouts for tabletop RPG supplements, scenarios and game master screens, 
 ```
 
 Supported dice: `dX`, `NdX` (`1d6`, `2d6`, `d100`…) and `d66`. See [examples/components.typ](examples/components.typ).
+
+### Game-master screen
+
+One landscape A4 page per panel. Each panel is a grid of cells holding any component.
+
+```typst
+#show: gm-screen.with(theme: themes.fantasy, panels: 3, debug: false)
+
+#panel(columns: 3, rows: 2, title: "Combat")[
+  #cell(title: "Turn order")[...]
+  #cell(colspan: 2)[#reference-table(...)]
+  #cell(rowspan: 2)[#random-table(...)]
+]
+```
+
+- `columns` and `rows`: a number of equal tracks, or track sizes such as `(1fr, 2fr)`.
+- `cell(colspan:, rowspan:, x:, y:, title:)`: `x` and `y` (from 0) place a cell explicitly.
+- Text is never shrunk: content that does not fit is cut off. With `debug: true`, the grid is drawn
+  and overflowing cells are outlined in red with the missing height. A banner also shows when the
+  number of panels differs from `panels`.
+
+See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ).
 
 ### Themes
 

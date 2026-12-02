@@ -99,6 +99,7 @@
     background: _page-background,
     margin: (x: 2cm, top: 2.4cm, bottom: 2.4cm),
     column-gutter: 0.8cm,
+    screen-margin: 1.8cm,   // gm-screen: clear of the HUD brackets
     header-rule: true,
   ),
   frames: (

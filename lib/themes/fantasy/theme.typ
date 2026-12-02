@@ -76,6 +76,7 @@
     background: _page-background,
     margin: (x: 2.2cm, top: 2.6cm, bottom: 2.6cm),
     column-gutter: 0.9cm,
+    screen-margin: 1.8cm,   // gm-screen: clear of the corner flourishes
     header-rule: false,
   ),
   frames: (
