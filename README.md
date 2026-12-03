@@ -2,7 +2,7 @@
 
 Themed layouts for tabletop RPG supplements, scenarios and game master screens, in your language.
 
-> **Work in progress** — milestone M4 (game-master screen). See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
+> **Work in progress** — milestone M5 (scenario components), towards v0.1.0. See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
 
 ## Quick start
 
@@ -40,6 +40,25 @@ Themed layouts for tabletop RPG supplements, scenarios and game master screens, 
 ```
 
 Supported dice: `dX`, `NdX` (`1d6`, `2d6`, `d100`…) and `d66`. See [examples/components.typ](examples/components.typ).
+
+### Scenario components and ornaments
+
+```typst
+#scene(title: "The ambush", fields: (Where: [The old bridge], Goal: [Survive]))  // "Scene 1 · The ambush"
+#location(name: "The ossuary", map: "B3", label: <ossuary>)[...]                 // numbered locations
+#clue(title: "Bloody footprints", label: <footprints>)[...]
+#handout(title: "The baron's letter")[...]       // never split, dashed border to cut along
+#timeline(title: "Before the adventure", ("−300 years", [The lich is sealed.]), ("Last week", [...]))
+
+See @ossuary and @footprints.                    // "Location 1", "Clue 1" (translated)
+
+#drop-cap[Once upon a time…]                     // `lines: 3` for a taller initial
+#separator()
+```
+
+Locations, clues, handouts and scenes are numbered automatically; `location(number: 7)`
+restarts the count. Scenes are headings, so they appear in the table of contents.
+See [examples/scenario.typ](examples/scenario.typ).
 
 ### Game-master screen
 
@@ -79,6 +98,18 @@ to your project on typst.app. Missing fonts fall back to the fonts embedded in T
 
 The repository contains these fonts in [fonts/](fonts/) (static TTF, Latin subset,
 each family with its `OFL.txt` license). They are not part of the published package.
+
+### Writing a theme
+
+A theme is a dictionary (see [lib/themes/plain/theme.typ](lib/themes/plain/theme.typ)). Besides
+fonts, sizes and colours, it can define:
+
+- `frames`: the boxes of each component (`callout`, `sidebar`, `read-aloud`, `stat-block`, `npc`,
+  `clue`, `handout`), see [lib/frames/frame.typ](lib/frames/frame.typ);
+- `page`: `background`, `margin`, `column-gutter`, `header-rule`, `screen-margin`;
+- `ornaments`: `heading-rule`, `separator` (also used on the title page);
+- `components`: functions replacing the drawing of a component, e.g. `heading`, `title-page`,
+  `location`, `timeline`… They receive the theme first, then the component arguments.
 
 ### Customising a theme
 

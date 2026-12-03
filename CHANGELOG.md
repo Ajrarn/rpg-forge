@@ -20,3 +20,9 @@
 - `gm-screen` layout: one landscape A4 page per `panel`, grid of `cell`s (`colspan`, `rowspan`, `x`, `y`, `title`),
   expected number of `panels`, `debug` mode (grid tracks, overflowing cells, panel count). Margin from `page.screen-margin`.
 - Layouts share their text, table and heading styles (`layouts/common.typ`).
+- Scenario components: `location` (numbered, map reference), `clue`, `handout`, `scene` (numbered heading
+  with summary fields), `timeline`. Locations, clues, handouts and scenes accept a `label` for `@` references.
+- Ornaments: `separator` (from `theme.ornaments.separator`) and `drop-cap`.
+- Themed title page: theme separator by default, or `components.title-page`; the cyberpunk theme has its own.
+- Fantasy and cyberpunk styles for clues, handouts and separators.
+- The starter template shows the main components.

@@ -7,6 +7,8 @@
 // Printing: the dark page uses a lot of ink. For a light version, use e.g.
 //   customize(themes.cyberpunk, (colors: (paper: white, ink: black, table-stripe: luma(235))))
 #import "../ornament.typ": recolor-svg
+#import "../../utils.typ": join-names
+#import "../../i18n/i18n.typ": translate
 
 #let ornament(name, color, ..args) = recolor-svg(read("assets/" + name + ".svg"), color, ..args)
 
@@ -66,6 +68,39 @@
     })
   } else {
     it
+  }
+}
+
+// Separator: a neon gradient bar with an end-of-block marker.
+#let _separator(theme) = box(width: 60%, grid(columns: (1fr, auto, 1fr), column-gutter: 0.6em, align: horizon,
+  rect(width: 100%, height: 1pt, stroke: none, fill: gradient.linear(theme.colors.primary.transparentize(100%), theme.colors.primary)),
+  text(font: theme.fonts.mono, size: 0.8em, fill: theme.colors.secondary, "//END"),
+  rect(width: 100%, height: 1pt, stroke: none, fill: gradient.linear(theme.colors.secondary, theme.colors.secondary.transparentize(100%)))))
+
+// Title page: left-aligned, low on the page, like a boot screen.
+#let _title-page(theme, info) = {
+  let colors = theme.colors
+  set par(justify: false)
+  v(1fr)
+  text(font: theme.fonts.mono, size: 9pt, fill: colors.muted, tracking: 0.2em, "LOADING DATA-SHARD ▮▮▮▮▮▮▯▯")
+  v(0.6em)
+  if info.title != none {
+    text(font: theme.fonts.display, size: theme.sizes.title * 1.2, weight: "bold", fill: colors.primary, upper(info.title))
+  }
+  v(0.6em, weak: true)
+  rect(width: 100%, height: 3pt, stroke: none, fill: gradient.linear(colors.primary, colors.secondary))
+  if info.subtitle != none {
+    v(0.4em)
+    text(font: theme.fonts.mono, size: theme.sizes.subtitle, fill: colors.secondary, [> #info.subtitle])
+  }
+  v(2fr)
+  if info.authors.len() > 0 {
+    context text(font: theme.fonts.mono, fill: colors.ink,
+      upper(join-names(info.authors, translate("author-and"))))
+  }
+  if info.date != none {
+    linebreak()
+    text(font: theme.fonts.mono, fill: colors.muted, if type(info.date) == datetime { info.date.display() } else { info.date })
   }
 }
 
@@ -140,11 +175,36 @@
       inset: (x: 10pt, y: 8pt),
       breakable: false,
     ),
+    clue: (theme, accent) => (
+      fill: none,
+      stroke: none,
+      radius: 0pt,
+      background: chamfer(fill: accent.transparentize(90%), stroke: 0.9pt + accent),
+      inset: (x: 10pt, y: 8pt),
+      title-style: "inline",
+      title-fill: accent,
+      title-font: theme.fonts.mono,
+      title-case: "upper",
+      title-prefix: "// ",
+    ),
+    handout: (theme, accent) => (
+      fill: theme.colors.primary.transparentize(94%),
+      stroke: (paint: theme.colors.primary, thickness: 0.8pt, dash: "dashed"),
+      radius: 0pt,
+      inset: (x: 12pt, y: 10pt),
+      title-style: "inline",
+      title-fill: theme.colors.primary,
+      title-font: theme.fonts.mono,
+      title-case: "upper",
+      title-prefix: "> ",
+    ),
   ),
   ornaments: (
     heading-rule: false,
+    separator: _separator,
   ),
   components: (
     heading: _heading,
+    title-page: _title-page,
   ),
 )

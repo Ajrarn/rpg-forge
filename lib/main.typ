@@ -9,6 +9,8 @@
 #import "components/boxes.typ": callout, sidebar, read-aloud
 #import "components/stat-block.typ": stat-block, npc
 #import "components/tables.typ": reference-table, random-table
+#import "components/scenario.typ": location, clue, handout, scene, timeline
+#import "components/ornaments.typ": separator, drop-cap
 
 // Themes
 #import "themes/themes.typ": themes

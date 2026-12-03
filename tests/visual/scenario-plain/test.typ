@@ -1,0 +1,3 @@
+// Scenario components and ornaments, plus the title page, with the plain theme.
+#import "/tests/compile-file.typ": compile-file
+#compile-file("/examples/scenario.typ")

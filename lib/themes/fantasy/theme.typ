@@ -118,9 +118,31 @@
       inset: (x: 8pt, y: 7pt),
       breakable: false,
     ),
+    clue: (theme, accent) => (
+      fill: theme.colors.table-stripe.transparentize(55%),
+      stroke: (left: 3pt + accent),
+      radius: 0pt,
+      inset: (x: 10pt, y: 7pt),
+      title-style: "inline",
+      title-fill: accent,
+    ),
+    // An old letter: lighter paper, dashed gold border to cut along.
+    handout: (theme, accent) => (
+      fill: theme.colors.on-primary,
+      stroke: (paint: theme.colors.accent, thickness: 0.8pt, dash: "dashed"),
+      radius: 0pt,
+      inset: (x: 14pt, y: 12pt),
+      corners: ornament("corner", theme.colors.accent, width: 100%),
+      corner-size: 14pt,
+      title-style: "inline",
+      title-fill: theme.colors.primary,
+      title-align: center,
+    ),
   ),
   ornaments: (
     heading-rule: false,
+    separator: theme => box(width: 55%,
+      ornament("divider", theme.colors.accent, paper: _paper(theme), width: 100%)),
   ),
   components: (
     heading: _heading,

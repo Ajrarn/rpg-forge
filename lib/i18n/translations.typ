@@ -3,7 +3,7 @@
   author-and: "author-and",
   contents: "contents",
   page-numbering: "page-numbering",
-  // Components (used from milestone M1)
+  // Components
   npc: "npc",
   stats: "stats",
   traits: "traits",
@@ -15,6 +15,7 @@
   scene: "scene",
   roll: "roll",
   result: "result",
+  map: "map",
 )
 
 // Labels by language code (ISO 639-1). "en" is the fallback language.
@@ -37,6 +38,7 @@
       scene: "Scene",
       roll: "Roll",
       result: "Result",
+      map: "Map",
     ),
     fr: (
       author-and: "et",
@@ -53,6 +55,7 @@
       scene: "Scène",
       roll: "Jet",
       result: "Résultat",
+      map: "Carte",
     ),
   ),
 )

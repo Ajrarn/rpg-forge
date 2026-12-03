@@ -10,10 +10,13 @@
 // so that its relative paths are rewritten correctly.
 #import "/lib/main.typ" as rpg-forge
 
-#let compile-file(path) = {
+// `replace`: extra (from, to) text replacements, e.g. to try another theme:
+//   compile-file("/examples/scenario.typ", replace: (("themes.plain", "themes.fantasy"),))
+#let compile-file(path, replace: ()) = {
   let dir = path.split("/").slice(0, -1).join("/")
   let src = read(path)
   let src = src.replace(regex("#import\s+\"@[a-z]+/rpg-forge:[^\"]+\"\s*:\s*\*"), "")
   let src = src.replace("\"../", "\"/").replace("\"./", "\"" + dir + "/")
+  for (from, to) in replace { src = src.replace(from, to) }
   eval(src, mode: "markup", scope: dictionary(rpg-forge))
 }

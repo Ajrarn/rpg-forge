@@ -3,6 +3,7 @@
 #import "../utils.typ": join-names
 #import "../checks/check-book.typ": check-book
 #import "common.typ": themed-document, page-background
+#import "../components/ornaments.typ": separator-ornament
 
 // Places `body` across all the columns of the page, at the top or bottom of
 // the current page (a float). Useful for wide tables or maps in a 2-column book.
@@ -10,30 +11,35 @@
   placement, scope: "parent", float: true, clearance: 1em, body,
 )
 
-// Title page: centred title block, without header, footer or columns.
-#let _title-page(theme, title, subtitle, authors, date) = page(
-  header: none, footer: none, columns: 1,
-  align(center + horizon, {
-    set par(justify: false)
-    if title != none {
-      text(font: theme.fonts.display, size: theme.sizes.title, fill: theme.colors.primary, weight: "bold", title)
-    }
-    if subtitle != none {
-      v(0.8em)
-      text(size: theme.sizes.subtitle, fill: theme.colors.secondary, style: "italic", subtitle)
-    }
-    if authors.len() > 0 {
-      v(2.5em)
-      context text(size: theme.sizes.subtitle * 0.85, join-names(authors, translate("author-and")))
-    }
-    if date != none {
-      v(0.6em)
-      text(fill: theme.colors.muted, if type(date) == datetime { date.display() } else { date })
-    }
-    // The title page is not numbered: the next page is page 1.
-    counter(page).update(0)
-  }),
-)
+// Default title page content: title, theme separator, subtitle, authors, date.
+// `info` is a dictionary with the keys title, subtitle, authors and date.
+#let default-title-page(theme, info) = align(center + horizon, {
+  set par(justify: false)
+  if info.title != none {
+    text(font: theme.fonts.display, size: theme.sizes.title, fill: theme.colors.primary, weight: "bold", info.title)
+  }
+  block(above: 1.2em, below: 1.2em, width: 100%, separator-ornament(theme))
+  if info.subtitle != none {
+    text(size: theme.sizes.subtitle, fill: theme.colors.secondary, style: "italic", info.subtitle)
+  }
+  if info.authors.len() > 0 {
+    v(2.5em)
+    context text(size: theme.sizes.subtitle * 0.85, join-names(info.authors, translate("author-and")))
+  }
+  if info.date != none {
+    v(0.6em)
+    text(fill: theme.colors.muted, if type(info.date) == datetime { info.date.display() } else { info.date })
+  }
+})
+
+// Title page, without header, footer or columns. A theme can draw its own
+// with `components: (title-page: (theme, info) => ...)`.
+#let _title-page(theme, info) = page(header: none, footer: none, columns: 1, {
+  let custom = theme.at("components", default: (:)).at("title-page", default: none)
+  if custom != none { custom(theme, info) } else { default-title-page(theme, info) }
+  // The title page is not numbered: the next page is page 1.
+  counter(page).update(0)
+})
 
 // Layout for supplements and scenarios. Use it with `#show: book.with(...)`.
 #let book(
@@ -83,7 +89,7 @@
   show: themed-document.with(theme, lang: lang, custom-i18n: custom-i18n)
 
   if title-page {
-    _title-page(theme, title, subtitle, authors, date)
+    _title-page(theme, (title: title, subtitle: subtitle, authors: authors, date: date))
   }
   if toc {
     // Always on one column, even in a multi-column book.

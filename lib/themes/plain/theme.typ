@@ -54,6 +54,15 @@
       inset: (x: 2pt, y: 6pt),
       breakable: false,
     ),
+    // A dashed border to cut along.
+    handout: (theme, accent) => (
+      stroke: (paint: theme.colors.muted, thickness: 0.8pt, dash: "dashed"),
+      radius: 0pt,
+      inset: (x: 12pt, y: 10pt),
+      title-style: "inline",
+      title-fill: theme.colors.ink,
+      title-align: center,
+    ),
   ),
   ornaments: (
     heading-rule: true,      // thin line under level-1 headings
