@@ -1,17 +1,13 @@
 #import "@local/rpg-forge:0.1.0": *
 
-#let custom-theme = customize(themes.cyberpunk, (colors: (paper: white, ink: black, table-stripe: luma(235))))
-
-// Every main component with the cyberpunk theme, in a two-column book.
+// Every main component with the cyberpunk theme on white paper, in a two-column book.
 #show: book.with(
-  theme: custom-theme,
+  theme: themes.cyberpunk-light,
   title: "Neon Requiem",
   lang: "en",
   columns: 2,
   title-page: false,
 )
-
-
 
 = Boxes
 

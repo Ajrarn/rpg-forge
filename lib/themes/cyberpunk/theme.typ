@@ -4,9 +4,9 @@
 // IBM Plex Sans (body), Share Tech Mono (monospace).
 // When they are missing, Typst falls back to other fonts.
 //
-// Printing: the dark page uses a lot of ink. For a light version, use e.g.
-//   customize(themes.cyberpunk, (colors: (paper: white, ink: black, table-stripe: luma(235))))
-#import "../ornament.typ": recolor-svg
+// Printing: the dark page uses a lot of ink. `themes.cyberpunk-light` (light.typ)
+// is the same theme on white paper.
+#import "../ornament.typ": recolor-svg, bullet
 #import "../../utils.typ": join-names
 #import "../../i18n/i18n.typ": translate
 
@@ -202,6 +202,15 @@
   ornaments: (
     heading-rule: false,
     separator: _separator,
+    // Bullets per nesting level: cyan arrow heads, then magenta hollow squares.
+    list-markers: theme => (
+      bullet(ornament("bullet", theme.colors.primary, height: 100%)),
+      bullet(ornament("bullet-small", theme.colors.secondary, height: 100%), height: 0.55em),
+      text(fill: theme.colors.muted, font: theme.fonts.mono, [-]),
+    ),
+    // Numbers of numbered lists: "01", "02"… in the monospace font.
+    enum-numbering: theme => n => text(font: theme.fonts.mono, fill: theme.colors.secondary,
+      if n < 10 { "0" + str(n) } else { str(n) }),
   ),
   components: (
     heading: _heading,

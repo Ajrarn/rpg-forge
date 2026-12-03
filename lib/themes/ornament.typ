@@ -10,3 +10,8 @@
   format: "svg",
   ..args,
 )
+
+// Wraps an image so that it sits like a text bullet: `height` relative to the
+// text size, raised from the baseline by `raise`.
+//   list-markers: theme => (bullet(ornament("bullet", theme.colors.accent, height: 100%)),)
+#let bullet(img, height: 0.62em, raise: 0.02em) = box(height: height, baseline: -raise, img)

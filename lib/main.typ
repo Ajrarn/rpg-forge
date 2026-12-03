@@ -14,6 +14,7 @@
 
 // Themes
 #import "themes/themes.typ": themes
+#import "themes/ornament.typ": bullet // sizes an image as a list bullet
 #import "theme/customize.typ": customize
 #import "theme/state.typ": set-theme, get-theme
 #import "frames/frame.typ": frame // for theme authors: draws a themed frame

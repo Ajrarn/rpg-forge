@@ -26,3 +26,6 @@
 - Themed title page: theme separator by default, or `components.title-page`; the cyberpunk theme has its own.
 - Fantasy and cyberpunk styles for clues, handouts and separators.
 - The starter template shows the main components.
+- Themed lists: `ornaments.list-markers` (bullets per level, e.g. SVG images sized with `bullet`) and
+  `ornaments.enum-numbering`. Gold lozenges for fantasy, neon arrow heads and "01" numbers for cyberpunk.
+- `cyberpunk-light` theme: the cyberpunk theme on white paper with deeper colours.

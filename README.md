@@ -89,9 +89,10 @@ See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ).
 | `themes.plain` | Sober, no image, cheap to print | Embedded in Typst |
 | `themes.fantasy` | Parchment, oxblood and gold, ornamented frames and page border | [Cinzel](https://fonts.google.com/specimen/Cinzel), [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) |
 | `themes.cyberpunk` | Dark page with a grid, neon cyan and magenta, chamfered panels, HUD brackets | [Orbitron](https://fonts.google.com/specimen/Orbitron), [Rajdhani](https://fonts.google.com/specimen/Rajdhani), [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans), [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) |
+| `themes.cyberpunk-light` | The cyberpunk theme on white paper, deep cyan and magenta, amber accent | Same as cyberpunk |
 
-The cyberpunk page is dark and uses a lot of ink. For a light print version:
-`customize(themes.cyberpunk, (colors: (paper: white, ink: black, table-stripe: luma(235))))`.
+The cyberpunk page is dark and uses a lot of ink: `themes.cyberpunk-light` is the same theme on
+white paper, with deeper colours so that titles stay readable.
 
 A Typst package cannot ship fonts: install them on your computer, or upload them
 to your project on typst.app. Missing fonts fall back to the fonts embedded in Typst.
@@ -107,9 +108,24 @@ fonts, sizes and colours, it can define:
 - `frames`: the boxes of each component (`callout`, `sidebar`, `read-aloud`, `stat-block`, `npc`,
   `clue`, `handout`), see [lib/frames/frame.typ](lib/frames/frame.typ);
 - `page`: `background`, `margin`, `column-gutter`, `header-rule`, `screen-margin`;
-- `ornaments`: `heading-rule`, `separator` (also used on the title page);
+- `ornaments`: `heading-rule`, `separator` (also used on the title page), `list-markers`, `enum-numbering`;
 - `components`: functions replacing the drawing of a component, e.g. `heading`, `title-page`,
   `location`, `timeline`… They receive the theme first, then the component arguments.
+
+### List bullets
+
+Each theme can draw its own list bullets, one per nesting level, and the numbers of numbered
+lists. To use your own images (SVG or PNG), size them with `bullet`:
+
+```typst
+#let my-theme = customize(themes.plain, (ornaments: (
+  list-markers: (bullet(image("skull.svg")), bullet(image("bone.svg"), height: 0.5em), [–]),
+  enum-numbering: "I.",
+)))
+```
+
+`list-markers` and `enum-numbering` may also be functions `theme => value`, so that they follow
+the theme colours after `customize` (see the fantasy and cyberpunk themes).
 
 ### Customising a theme
 

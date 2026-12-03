@@ -3,7 +3,7 @@
 // Fonts (free, SIL Open Font License): Cinzel, Cinzel Decorative, EB Garamond.
 // When they are missing, Typst falls back to the embedded fonts.
 
-#import "../ornament.typ": recolor-svg
+#import "../ornament.typ": recolor-svg, bullet
 
 // Loads an SVG ornament of this theme, recoloured with `color`.
 #let ornament(name, color, ..args) = recolor-svg(read("assets/" + name + ".svg"), color, ..args)
@@ -143,6 +143,14 @@
     heading-rule: false,
     separator: theme => box(width: 55%,
       ornament("divider", theme.colors.accent, paper: _paper(theme), width: 100%)),
+    // Bullets per nesting level: gold lozenges, then a dash.
+    list-markers: theme => (
+      bullet(ornament("bullet", theme.colors.accent, paper: _paper(theme), height: 100%)),
+      bullet(ornament("bullet-small", theme.colors.accent, height: 100%), height: 0.55em),
+      text(fill: theme.colors.accent, [–]),
+    ),
+    // Numbers of numbered lists, in the heading font.
+    enum-numbering: theme => n => text(font: theme.fonts.heading, weight: "bold", fill: theme.colors.primary, [#n.]),
   ),
   components: (
     heading: _heading,

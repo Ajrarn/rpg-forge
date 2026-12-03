@@ -1,6 +1,6 @@
 #import "@local/rpg-forge:0.1.0": *
 
-// Scenario components and ornaments with the plain theme.
+// Scenario components, lists and ornaments with the plain theme.
 #show: book.with(
   theme: themes.plain,
   title: "The Lich King's Crypt",
@@ -15,7 +15,17 @@
 
 #drop-cap[Three hundred years ago, the lich king Morvane was sealed beneath the chapel of Saint Aude. Last week, the gravedigger found the seal *broken* and the crypt door ajar. The villagers are frightened, and the priest has sent for help.]
 
-#lorem(40)
+What the characters can learn in the village:
+- the gravedigger saw lights in the chapel;
+- Velka buys candles and *black* wax;
+  - the chandler finds it odd;
+  - the priest does not know;
+- three graves were opened.
+
+How to run the first evening:
++ Let the players meet the priest.
++ Give them the letter (@letter).
++ End on the bell tolling thirteen times.
 
 #timeline(title: "Before the adventure",
   ("−300 years", [Morvane is sealed in the crypt.]),

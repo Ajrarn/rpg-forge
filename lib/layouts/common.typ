@@ -15,6 +15,18 @@
   // Plain tables get the theme look (striped rows, no lines).
   set table(..table-style(theme))
 
+  // Lists: a theme can replace the bullets (content, one per nesting level,
+  // e.g. SVG images) and the numbers of numbered lists.
+  let ornaments = theme.at("ornaments", default: (:))
+  let resolve(value) = if type(value) == function { value(theme) } else { value }
+  let markers = resolve(ornaments.at("list-markers", default: auto))
+  let numbering = resolve(ornaments.at("enum-numbering", default: auto))
+  show: body => {
+    set list(marker: markers) if markers != auto
+    set enum(numbering: numbering) if numbering != auto
+    body
+  }
+
   // Headings
   show heading: set text(font: theme.fonts.heading, fill: colors.primary)
   show heading: set par(justify: false)
