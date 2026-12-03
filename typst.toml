@@ -6,7 +6,14 @@ authors = [ "Christophe Dos Santos" ]
 license = "MIT"
 repository = "https://github.com/Ajrarn/rpg-forge"
 description = "Themed layouts for tabletop RPG supplements, scenarios and game master screens, in your language."
-keywords = [ "rpg", "tabletop", "role-playing", "scenario", "game master", "theme" ]
+keywords = [
+  "rpg",
+  "tabletop",
+  "role-playing",
+  "scenario",
+  "game master",
+  "theme"
+]
 categories = [ "layout", "book", "fun" ]
 compiler = "0.15.0"
 exclude = [ ".gitignore", "tests", "docs", ".idea", "fonts" ]
@@ -15,10 +22,7 @@ disciplines = [ ]
 [template]
 path = "template"
 entrypoint = "main.typ"
-thumbnail = "tests/visual/components/ref/1.png"
-# thumbnail = "thumbnail.png"  # required before publishing on Typst Universe
+thumbnail = "rpg-forge.png"
 
 [tool.tytanic.default]
-# Resolution of the reference images of the visual tests (tests/visual).
-# 72 keeps them small while still catching any layout change.
-ppi = 72.0
+ppi = 72

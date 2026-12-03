@@ -32,6 +32,7 @@
       [Prone], [Melee attacks against it have advantage.],
       [Stunned], [Cannot act; fails STR and DEX saves.],
       [Unconscious], [Drops everything, falls prone.],
+      
     )
   ]
   #cell(colspan: 2)[
