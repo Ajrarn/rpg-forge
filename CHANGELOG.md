@@ -29,3 +29,10 @@
 - Themed lists: `ornaments.list-markers` (bullets per level, e.g. SVG images sized with `bullet`) and
   `ornaments.enum-numbering`. Gold lozenges for fantasy, neon arrow heads and "01" numbers for cyberpunk.
 - `cyberpunk-light` theme: the cyberpunk theme on white paper with deeper colours.
+- `western` theme: "wanted poster" page border with sheriff stars, stitched-leather sidebars, telegram handouts,
+  cartridge and star bullets (fonts: Rye, Old Standard TT).
+- `pirates` theme: sea-chart page (rhumb lines, compass rose, chequered border), rope frames and rules, anchor
+  separator, doubloon bullets (fonts: Pirata One, IM Fell English SC, Alegreya).
+- Optional `fonts.top-edge` for fonts with wrong metrics; `font-args(theme, role)` helper.
+- `recolor-svg` accepts a second colour (`#SECOND` placeholder).
+- The drop-cap letter is sized from its real outline, whatever the font metrics.

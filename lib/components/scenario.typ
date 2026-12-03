@@ -4,6 +4,7 @@
 // so the text can refer to them: `#location(name: "Ossuary", label: <ossuary>)`,
 // then `see @ossuary` gives "see Location 3" (translated).
 #import "themed.typ": themed
+#import "../utils.typ": font-args
 #import "../frames/frame.typ": frame
 #import "../i18n/i18n.typ": translate
 #import "../checks/tools.typ": check-type
@@ -35,8 +36,8 @@
     stroke: (bottom: 0.6pt + colors.primary), inset: (bottom: 3pt),
     grid(columns: (auto, 1fr, auto), column-gutter: 0.5em, align: (center + horizon, start + horizon, end + horizon),
       box(fill: colors.primary, inset: (x: 0.45em, y: 0.3em), radius: 2pt,
-        text(font: theme.fonts.heading, weight: "bold", fill: colors.on-primary, _current(location-kind))),
-      text(font: theme.fonts.heading, size: theme.sizes.h3, weight: "bold", fill: colors.primary, name),
+        text(..font-args(theme, "heading"), weight: "bold", fill: colors.on-primary, _current(location-kind))),
+      text(..font-args(theme, "heading"), size: theme.sizes.h3, weight: "bold", fill: colors.primary, name),
       if map != none { text(size: 0.85em, fill: colors.muted, [#translate("map") #map]) },
     ))
   _numbered(location-kind, translate("location"), number, label, header)
@@ -132,7 +133,7 @@
   block(width: 100%, above: 1em, below: 1em, breakable: true, {
     if title != none {
       block(below: 0.6em, sticky: true,
-        text(font: theme.fonts.heading, weight: "bold", fill: colors.primary, title))
+        text(..font-args(theme, "heading"), weight: "bold", fill: colors.primary, title))
     }
     set par(justify: false)
     grid(

@@ -63,7 +63,7 @@
       range(lines).map(_ => [X]).join(linebreak())
     })).height
   let letter-style(size) = text.with(font: theme.fonts.display, fill: theme.colors.primary,
-    size: size, top-edge: "cap-height", bottom-edge: "baseline")
+    size: size, top-edge: "bounds", bottom-edge: "baseline")
   let unit = measure(letter-style(1em)(letter)).height
   let cap = letter-style(1em * (lines-height / unit))(letter)
   let cap-width = measure(cap).width + gap

@@ -1,6 +1,7 @@
 // Stat blocks for creatures, vehicles, NPCs… with no game system imposed:
 // statistics and fields are free label/value pairs.
 #import "themed.typ": themed
+#import "../utils.typ": font-args
 #import "../frames/frame.typ": frame
 #import "../i18n/i18n.typ": translate
 #import "../checks/tools.typ": check-type
@@ -21,7 +22,7 @@
       columns: (1fr, auto),
       align: (start + bottom, end + bottom),
       {
-        text(font: theme.fonts.heading, size: 1.2em, weight: "bold", fill: colors.primary, name)
+        text(..font-args(theme, "heading"), size: 1.2em, weight: "bold", fill: colors.primary, name)
         if subtitle != none {
           linebreak()
           text(style: "italic", fill: colors.muted, subtitle)

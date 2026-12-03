@@ -1,6 +1,6 @@
 #import "../themes/plain/theme.typ": plain
 #import "../i18n/i18n.typ": translate, format-numbering
-#import "../utils.typ": join-names
+#import "../utils.typ": join-names, font-args
 #import "../checks/check-book.typ": check-book
 #import "common.typ": themed-document, page-background
 #import "../components/ornaments.typ": separator-ornament
@@ -16,7 +16,7 @@
 #let default-title-page(theme, info) = align(center + horizon, {
   set par(justify: false)
   if info.title != none {
-    text(font: theme.fonts.display, size: theme.sizes.title, fill: theme.colors.primary, weight: "bold", info.title)
+    text(..font-args(theme, "display"), size: theme.sizes.title, fill: theme.colors.primary, weight: "bold", info.title)
   }
   block(above: 1.2em, below: 1.2em, width: 100%, separator-ornament(theme))
   if info.subtitle != none {

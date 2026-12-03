@@ -1,6 +1,7 @@
 // Styles shared by every layout (book, gm-screen): text, paragraphs, tables,
 // headings, language and active theme. Page settings stay in each layout.
 #import "../theme/state.typ": set-theme
+#import "../utils.typ": font-args
 #import "../i18n/i18n.typ": set-language, update-translation
 #import "../components/tables.typ": table-style
 
@@ -28,7 +29,7 @@
   }
 
   // Headings
-  show heading: set text(font: theme.fonts.heading, fill: colors.primary)
+  show heading: set text(..font-args(theme, "heading"), fill: colors.primary)
   show heading: set par(justify: false)
   show heading.where(level: 1): set text(size: theme.sizes.h1)
   show heading.where(level: 2): set text(size: theme.sizes.h2)

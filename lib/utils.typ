@@ -24,3 +24,11 @@
   if names.len() == 0 { return none }
   names.join(", ", last: " " + and-word + " ")
 }
+
+// Text settings for a font role of the theme ("body", "heading", "display", "mono"):
+// the font and its top edge (see `top-edge` in the theme fonts).
+//   text(..font-args(theme, "heading"), [Title])
+#let font-args(theme, role) = (
+  font: theme.fonts.at(role),
+  top-edge: theme.fonts.at("top-edge", default: (:)).at(role, default: "cap-height"),
+)

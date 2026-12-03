@@ -1,5 +1,6 @@
 // Themed tables: reference-table and random-table.
 #import "themed.typ": themed
+#import "../utils.typ": font-args
 #import "dice.typ": entry-weights, dice-ranges, entry-result
 #import "../i18n/i18n.typ": translate
 #import "../checks/tools.typ": check-type
@@ -17,14 +18,14 @@
 )
 
 #let _table-title(theme, title) = block(below: 0.5em, sticky: true,
-  text(font: theme.fonts.heading, weight: "bold", fill: theme.colors.primary, size: 1.1em, title))
+  text(..font-args(theme, "heading"), weight: "bold", fill: theme.colors.primary, size: 1.1em, title))
 
 #let _reference-table(theme, title: none, columns: auto, header: none, align: auto, breakable: true, cells) = {
   let style = table-style(theme, header: header != none)
   block(width: 100%, above: 1em, below: 1em, breakable: breakable, {
     if title != none { _table-title(theme, title) }
     let head = if header != none {
-      (table.header(..header.map(h => text(font: theme.fonts.heading, weight: "bold", fill: theme.colors.on-primary, h))),)
+      (table.header(..header.map(h => text(..font-args(theme, "heading"), weight: "bold", fill: theme.colors.on-primary, h))),)
     } else { () }
     table(columns: columns, align: align, ..style, ..head, ..cells)
   })

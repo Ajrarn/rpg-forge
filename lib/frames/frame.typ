@@ -76,6 +76,15 @@
   (bottom + right, -100%, -100%),
 )
 
+// The top edge of the title font, when it is a font role of the theme.
+#let _title-edge(theme, s) = {
+  let edges = theme.fonts.at("top-edge", default: (:))
+  for (role, font) in theme.fonts {
+    if role != "top-edge" and font == s.title-font and role in edges { return edges.at(role) }
+  }
+  "cap-height"
+}
+
 #let _title(s, title) = {
   let title = if s.title-prefix != none { [#s.title-prefix#title] } else { title }
   if s.title-case == "upper" { upper(title) } else { title }
@@ -90,12 +99,12 @@
   let inner = {
     if has-bar {
       block(width: 100%, fill: s.title-fill, inset: s.inset, above: 0pt, below: 0pt, sticky: true,
-        align(s.title-align, text(font: s.title-font, fill: s.title-ink, weight: "bold", _title(s, title))))
+        align(s.title-align, text(font: s.title-font, top-edge: _title-edge(theme, s), fill: s.title-ink, weight: "bold", _title(s, title))))
     }
     block(width: 100%, inset: s.inset, above: 0pt, below: 0pt, breakable: s.breakable, {
       if has-inline {
         block(width: 100%, below: 0.6em, sticky: true,
-          align(s.title-align, text(font: s.title-font, fill: s.title-fill, weight: "bold", size: 1.1em, _title(s, title))))
+          align(s.title-align, text(font: s.title-font, top-edge: _title-edge(theme, s), fill: s.title-fill, weight: "bold", size: 1.1em, _title(s, title))))
       }
       body
     })

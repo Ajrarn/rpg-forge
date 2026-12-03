@@ -14,7 +14,13 @@
 // Keys every complete theme must define.
 #let required-theme-keys = ("name", "fonts", "sizes", "colors", "page")
 
-#let font-keys = (body: (str, array), heading: (str, array), display: (str, array), mono: (str, array))
+#let font-keys = (
+  body: (str, array), heading: (str, array), display: (str, array), mono: (str, array),
+  // Optional: top edge of the text box per font role, for fonts whose metrics
+  // are wrong, e.g. (heading: "bounds", display: "bounds"). Default: "cap-height".
+  top-edge: (dictionary,),
+)
+#let optional-font-keys = ("top-edge",)
 
 #let size-keys = (
   body: (length,), title: (length,), subtitle: (length,),
