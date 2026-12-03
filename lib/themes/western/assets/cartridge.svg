@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 20">
-  <!-- List bullet: a revolver cartridge, seen from the side, pointing right.
-       #COLOR is the brass casing, #SECOND the lead tip, #PAPER the highlights. -->
-  <rect x="0.5" y="3" width="3.5" height="14" rx="0.8" fill="#COLOR"/>
-  <rect x="3.5" y="4.5" width="22" height="11" fill="#COLOR"/>
-  <path d="M25.5 5 H29 C36 5 41.5 7.5 43 10 C41.5 12.5 36 15 29 15 H25.5 Z" fill="#SECOND"/>
-  <rect x="5" y="6.3" width="19" height="1.6" fill="#PAPER" fill-opacity="0.45"/>
-  <path d="M29 6.8 C34 6.8 38 8 40 9.2" fill="none" stroke="#PAPER" stroke-opacity="0.35" stroke-width="1.2"/>
-</svg>

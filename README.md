@@ -90,7 +90,7 @@ See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ).
 | `themes.fantasy` | Parchment, oxblood and gold, ornamented frames and page border | [Cinzel](https://fonts.google.com/specimen/Cinzel), [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) |
 | `themes.cyberpunk` | Dark page with a grid, neon cyan and magenta, chamfered panels, HUD brackets | [Orbitron](https://fonts.google.com/specimen/Orbitron), [Rajdhani](https://fonts.google.com/specimen/Rajdhani), [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans), [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) |
 | `themes.cyberpunk-light` | The cyberpunk theme on white paper, deep cyan and magenta, amber accent | Same as cyberpunk |
-| `themes.western` | Sun-faded paper, barn red and turquoise, "wanted poster" border with sheriff stars, cartridge bullets | [Rye](https://fonts.google.com/specimen/Rye), [Old Standard TT](https://fonts.google.com/specimen/Old+Standard+TT) |
+| `themes.western` | Sun-faded paper, barn red and turquoise, "wanted poster" border with sheriff stars, cartridge and bullet-hole bullets | [Rye](https://fonts.google.com/specimen/Rye), [Old Standard TT](https://fonts.google.com/specimen/Old+Standard+TT) |
 | `themes.pirates` | Sea chart with compass rose and chequered border, navy, blood red and gold, rope frames, doubloon bullets | [Pirata One](https://fonts.google.com/specimen/Pirata+One), [IM Fell English SC](https://fonts.google.com/specimen/IM+Fell+English+SC), [Alegreya](https://fonts.google.com/specimen/Alegreya) |
 
 The cyberpunk page is dark and uses a lot of ink: `themes.cyberpunk-light` is the same theme on

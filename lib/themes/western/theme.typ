@@ -1,5 +1,5 @@
 // "western": dusty paper, barn red and leather brown, turquoise accents,
-// a "wanted poster" page border with sheriff stars, and cartridges as bullets.
+// a "wanted poster" page border with sheriff stars, and cartridges and bullet holes as bullets.
 //
 // Fonts (free, SIL Open Font License): Rye (titles), Old Standard TT (body).
 // When they are missing, Typst falls back to the embedded fonts.
@@ -154,10 +154,10 @@
   ornaments: (
     heading-rule: false,
     separator: _separator,
-    // Bullets per nesting level: cartridges, then small stars, then a dash.
+    // Bullets per nesting level: cartridges lying down, then bullet holes, then a dash.
     list-markers: theme => (
-      bullet(ornament("cartridge", rgb("#b8862e"), second: rgb("#77736d"), paper: white, height: 100%), height: 0.55em, raise: 0.06em),
-      bullet(ornament("star-small", theme.colors.accent, height: 100%), height: 0.6em),
+      bullet(ornament("bullet", theme.colors.secondary, paper: _paper(theme).lighten(60%), height: 100%), height: 0.45em, raise: 0.08em),
+      bullet(ornament("bullet-hole", theme.colors.secondary, paper: _paper(theme).lighten(50%), height: 100%), height: 0.8em, raise: -0.1em),
       text(fill: theme.colors.secondary, [–]),
     ),
     enum-numbering: theme => n => text(font: theme.fonts.heading, fill: theme.colors.primary, [#n.]),
