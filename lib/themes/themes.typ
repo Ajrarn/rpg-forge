@@ -5,6 +5,8 @@
 #import "cyberpunk/light.typ": cyberpunk-light
 #import "western/theme.typ": western
 #import "pirates/theme.typ": pirates
+#import "pulp/theme.typ": pulp
+#import "cthulhu/theme.typ": cthulhu
 
 #let themes = (
   plain: plain,
@@ -13,4 +15,6 @@
   cyberpunk-light: cyberpunk-light,
   western: western,
   pirates: pirates,
+  pulp: pulp,
+  cthulhu: cthulhu,
 )

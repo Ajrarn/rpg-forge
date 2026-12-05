@@ -34,6 +34,12 @@
   engraved cartridge and bullet-hole bullets (fonts: Rye, Old Standard TT).
 - `pirates` theme: sea-chart page (rhumb lines, compass rose, chequered border), rope frames and rules, anchor
   separator, doubloon bullets (fonts: Pirata One, IM Fell English SC, Alegreya).
+- `pulp` theme: kraft paper and travel map with a dotted flight route, poster titles with a drop shadow,
+  sun-ray title page, fedora and "X" bullets, telegram handouts (fonts: Alfa Slab One, Oswald,
+  Libre Baskerville, Special Elite).
+- `cthulhu` theme: pale greenish paper, tentacles rising from the page and curling in the corners of
+  sidebars, eye separator, tentacle-curl and sucker bullets, blackletter titles (fonts: Grenze Gotisch,
+  IM Fell English SC, EB Garamond, Special Elite).
 - Optional `fonts.top-edge` for fonts with wrong metrics; `font-args(theme, role)` helper.
 - `recolor-svg` accepts a second colour (`#SECOND` placeholder).
 - The drop-cap letter is sized from its real outline, whatever the font metrics.
