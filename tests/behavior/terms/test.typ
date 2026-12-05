@@ -1,7 +1,7 @@
 // Themed term lists: every theme styles the term, and customize can replace each key.
 #import "/lib/main.typ": *
 
-#for name in ("plain", "fantasy", "cyberpunk", "cyberpunk-light", "western", "pirates", "pulp", "cthulhu") {
+#for name in ("plain", "fantasy", "cyberpunk", "cyberpunk-light", "western", "pirates", "pulp", "cthulhu", "verne", "dark-sf") {
   let theme = themes.at(name)
   let style = (theme.ornaments.terms)(theme)
   assert("term" in style and "separator" in style, message: name)

@@ -7,6 +7,8 @@
 #import "pirates/theme.typ": pirates
 #import "pulp/theme.typ": pulp
 #import "cthulhu/theme.typ": cthulhu
+#import "verne/theme.typ": verne
+#import "dark-sf/theme.typ": dark-sf
 
 #let themes = (
   plain: plain,
@@ -17,4 +19,6 @@
   pirates: pirates,
   pulp: pulp,
   cthulhu: cthulhu,
+  verne: verne,
+  dark-sf: dark-sf,
 )
