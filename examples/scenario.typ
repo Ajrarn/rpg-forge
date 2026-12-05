@@ -2,7 +2,7 @@
 
 // Scenario components, lists and ornaments with the plain theme.
 #show: book.with(
-  theme: themes.plain,
+  theme: themes.fantasy,
   title: "The Lich King's Crypt",
   subtitle: "A scenario for 3 to 5 adventurers",
   authors: ("Jane Doe", "John Smith"),
@@ -12,6 +12,7 @@
 )
 
 = Introduction
+
 
 #drop-cap[Three hundred years ago, the lich king Morvane was sealed beneath the chapel of Saint Aude. Last week, the gravedigger found the seal *broken* and the crypt door ajar. The villagers are frightened, and the priest has sent for help.]
 

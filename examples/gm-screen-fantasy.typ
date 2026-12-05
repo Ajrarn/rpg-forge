@@ -3,7 +3,7 @@
 // A three-panel game-master screen with the fantasy theme.
 // Set `debug: true` to see the grid and the cells whose content does not fit.
 #show: gm-screen.with(
-  theme: themes.fantasy,
+  theme: themes.cthulhu,
   title: "The Lich King's Crypt — GM screen",
   panels: 3,
   lang: "en",
@@ -32,7 +32,13 @@
       [Prone], [Melee attacks against it have advantage.],
       [Stunned], [Cannot act; fails STR and DEX saves.],
       [Unconscious], [Drops everything, falls prone.],
-      
+      [Blinded], [Fails sight checks; attacks against it have advantage.],
+      [Frightened], [Disadvantage while the source is in sight.],
+      [Grappled], [Speed 0.],
+      [Poisoned], [Disadvantage on attacks and checks.],
+      [Prone], [Melee attacks against it have advantage.],
+      [Stunned], [Cannot act; fails STR and DEX saves.],
+      [Unconscious], [Drops everything, falls prone.],
     )
   ]
   #cell(colspan: 2)[

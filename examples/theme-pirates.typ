@@ -58,3 +58,12 @@
   [15], [Hard],
   [20], [Heroic],
 )
+
+#callout(title: "Bullets")[
+  Choice:
+  - Kill
+  - Avoid to be killed
+    - Win at all price
+    - Just be cool
+]
+
