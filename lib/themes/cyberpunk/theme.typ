@@ -211,6 +211,11 @@
     // Numbers of numbered lists: "01", "02"… in the monospace font.
     enum-numbering: theme => n => text(font: theme.fonts.mono, fill: theme.colors.secondary,
       if n < 10 { "0" + str(n) } else { str(n) }),
+    // Term lists: the term as an upper-case mono key, then " :: ".
+    terms: theme => (
+      term: t => text(font: theme.fonts.mono, weight: "regular", fill: theme.colors.primary, upper(t)),
+      separator: text(font: theme.fonts.mono, fill: theme.colors.secondary, [ :: ]),
+    ),
   ),
   components: (
     heading: _heading,

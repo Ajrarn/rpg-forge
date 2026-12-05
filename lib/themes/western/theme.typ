@@ -161,6 +161,11 @@
       text(fill: theme.colors.secondary, [–]),
     ),
     enum-numbering: theme => n => text(font: theme.fonts.heading, fill: theme.colors.primary, [#n.]),
+    // Term lists: the term in Rye, barn red, then a small turquoise star.
+    terms: theme => (
+      term: t => text(font: theme.fonts.heading, weight: "regular", fill: theme.colors.primary, t),
+      separator: [~#box(height: 0.7em, baseline: 0.05em, ornament("star-small", theme.colors.accent, height: 100%))~],
+    ),
   ),
   components: (
     heading: _heading,

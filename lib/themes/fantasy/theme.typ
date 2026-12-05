@@ -151,6 +151,11 @@
     ),
     // Numbers of numbered lists, in the heading font.
     enum-numbering: theme => n => text(font: theme.fonts.heading, weight: "bold", fill: theme.colors.primary, [#n.]),
+    // Term lists: the term in bold Cinzel, then a small gold lozenge.
+    terms: theme => (
+      term: t => text(font: theme.fonts.heading, weight: "bold", fill: theme.colors.primary, t),
+      separator: [~#bullet(ornament("bullet-small", theme.colors.accent, height: 100%), height: 0.55em)~],
+    ),
   ),
   components: (
     heading: _heading,

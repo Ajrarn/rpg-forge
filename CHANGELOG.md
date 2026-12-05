@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Themed term lists (`/ Term: description`): each theme styles the term and the separator, `ornaments.terms` to change them.
 - Package skeleton: `book` layout (A4, 1–3 columns, title page, table of contents, `full-width`).
 - Theme system: theme state, `customize()` with deep merge, theme validation, `plain` theme.
 - Internationalisation: `en` and `fr`, `custom-i18n`, `translate()`.

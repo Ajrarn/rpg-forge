@@ -66,6 +66,12 @@
   ),
   ornaments: (
     heading-rule: true,      // thin line under level-1 headings
+    // Term lists: the term in bold, primary colour, followed by a colon
+    // (with a non-breaking space before it in French).
+    terms: theme => (
+      term: t => text(fill: theme.colors.primary, t),
+      separator: context if text.lang == "fr" { [~: ] } else { [: ] },
+    ),
   ),
   components: (:),
 )

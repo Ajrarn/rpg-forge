@@ -28,6 +28,23 @@
     body
   }
 
+  // Term lists (`/ Term: description`): a theme can style the term, the
+  // separator after it and the hanging indent of the following lines.
+  //   ornaments: (terms: (term: t => text(fill: red, t), separator: [ — ]))
+  // Missing keys keep the default: the term in the heading font and primary colour.
+  let terms-style = (
+    term: t => text(font: theme.fonts.heading, fill: colors.primary, t),
+    separator: h(0.6em),
+    indent: 0pt,
+    hanging-indent: 1.2em,
+  ) + resolve(ornaments.at("terms", default: (:)))
+  set terms(separator: terms-style.separator, indent: terms-style.indent,
+    hanging-indent: terms-style.hanging-indent)
+  // The styled item carries a label so that the rule does not apply to it again.
+  show terms.item: it => if it.at("label", default: none) == <rpg-forge-term> { it } else {
+    [#terms.item((terms-style.term)(it.term), it.description)<rpg-forge-term>]
+  }
+
   // Headings
   show heading: set text(..font-args(theme, "heading"), fill: colors.primary)
   show heading: set par(justify: false)

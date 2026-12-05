@@ -131,6 +131,20 @@ lists. To use your own images (SVG or PNG), size them with `bullet`:
 `list-markers` and `enum-numbering` may also be functions `theme => value`, so that they follow
 the theme colours after `customize` (see the fantasy and cyberpunk themes).
 
+### Term lists
+
+Term lists (`/ Term: description`) follow the theme too: each theme styles the term and the
+separator after it. Change them with `ornaments.terms` (a dictionary, or a function
+`theme => dictionary`); the keys you leave out keep their default:
+
+```typst
+#let my-theme = customize(themes.plain, (ornaments: (terms: (
+  term: t => text(fill: red, smallcaps(t)),   // style of the term
+  separator: [ — ],                           // between the term and the description
+  hanging-indent: 1.2em,                      // indent of the following lines
+))))
+```
+
 ### Customising a theme
 
 ```typst

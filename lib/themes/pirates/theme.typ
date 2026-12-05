@@ -173,6 +173,11 @@
       text(fill: theme.colors.muted, [–]),
     ),
     enum-numbering: theme => n => text(font: theme.fonts.display, fill: theme.colors.secondary, size: 1.1em, [#n.]),
+    // Term lists: the term in IM Fell small capitals, blood red, then a small anchor.
+    terms: theme => (
+      term: t => text(font: theme.fonts.heading, weight: "regular", fill: theme.colors.secondary, t),
+      separator: [~#box(height: 0.8em, baseline: 0.1em, ornament("anchor", theme.colors.primary, height: 100%))~],
+    ),
   ),
   components: (
     heading: _heading,

@@ -27,6 +27,11 @@ How to run the first evening:
 + Give them the letter (@letter).
 + End on the bell tolling thirteen times.
 
+The main characters:
+/ Father Anselm: the old priest, who wrote the letter and fears for his flock.
+/ Velka the Grey: a stranger who arrived last month and buys black wax.
+/ Morvane: the lich king, sealed beneath the chapel three hundred years ago.
+
 #timeline(title: "Before the adventure",
   ("−300 years", [Morvane is sealed in the crypt.]),
   ("−20 years", [The chapel is abandoned after a fire.]),
