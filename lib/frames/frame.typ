@@ -13,6 +13,9 @@
 //   inner-gap    : space between the two borders
 //   background   : content stretched behind the whole frame (e.g. an SVG texture), or none.
 //                  A frame with a background is never split across columns or pages.
+//   backdrop-shape : a function `fill => content` drawing the backdrop (see
+//                  backdrop.typ) in the shape of `background`, stretched like it;
+//                  none draws a rectangle with `radius`
 //   corners      : content drawn in the top-left corner and mirrored in the other
 //                  three (ornaments), or none
 //   corner-size  : size of each corner ornament
@@ -37,6 +40,7 @@
   inner-stroke: none,
   inner-gap: 2.5pt,
   background: none,
+  backdrop-shape: none,
   corners: none,
   corner-size: 14pt,
   title-style: "bar",
@@ -93,6 +97,9 @@
 // Draws `body` in the frame `name` of `theme`, with an optional `title`.
 #let frame(theme, name, title: none, accent: auto, body) = {
   let s = resolve-frame(theme, name, accent: accent)
+  let backdrop = theme.at("backdrop-fill", default: none)
+  // A shaped backdrop is drawn with the background, inside the frame.
+  let shaped = backdrop != none and s.background != none and s.backdrop-shape != none
   let has-bar = title != none and s.title-style == "bar"
   let has-inline = title != none and s.title-style == "inline"
 
@@ -126,6 +133,7 @@
     below: s.spacing,
     {
       if bg-height != none {
+        if shaped { place(top + left, block(width: 100%, height: bg-height, (s.backdrop-shape)(backdrop))) }
         place(top + left, block(width: 100%, height: bg-height, s.background))
       }
       inner
@@ -138,12 +146,18 @@
     },
   )
 
-  if s.background == none {
+  let result = if s.background == none {
     framed(none)
   } else {
     // The background needs the height of the frame: measure the content first.
     // A frame with a background is therefore never split across columns or pages.
     block(above: s.spacing, below: s.spacing,
       layout(size => framed(measure(inner, width: size.width).height)))
+  }
+
+  // Backdrop (see backdrop.typ): a light background under the whole frame.
+  if backdrop == none or shaped { result } else {
+    block(width: 100%, fill: backdrop, radius: s.radius, above: s.spacing, below: s.spacing,
+      breakable: s.breakable and s.background == none, result)
   }
 }

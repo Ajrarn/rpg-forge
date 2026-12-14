@@ -8,6 +8,7 @@
 #import "../frames/frame.typ": frame
 #import "../i18n/i18n.typ": translate
 #import "../checks/tools.typ": check-type
+#import "../frames/backdrop.typ": check-backdrop
 
 // Figure kinds used for automatic numbering and references.
 #let location-kind = "rpg-forge-location"
@@ -46,12 +47,14 @@
 
 // A numbered location (room, building, district…), with an optional map reference.
 //   #location(name: "The ossuary", map: "B3", label: <ossuary>)[Bones everywhere…]
-#let location(name: none, number: auto, map: none, label: none, body) = {
+#let location(name: none, number: auto, map: none, label: none, backdrop: auto, body) = {
   check-type("location.name", name, (str, content))
   if number != auto { check-type("location.number", number, (int,)) }
   check-type("location.map", map, (str, content), with-none: true)
   _check-label("location.label", label)
-  themed("location", _location, arguments(name: name, number: number, map: map, label: label, body))
+  check-backdrop("location.backdrop", backdrop)
+  themed("location", _location, arguments(name: name, number: number, map: map, label: label, body),
+    backdrop: backdrop, framed: false)
 }
 
 // --- Clue and handout ---------------------------------------------------------
@@ -64,10 +67,11 @@
 
 // A clue the players can discover, numbered automatically.
 //   #clue(title: "Bloody footprints", label: <footprints>)[They lead to the crypt.]
-#let clue(title: none, label: none, body) = {
+#let clue(title: none, label: none, backdrop: auto, body) = {
   check-type("clue.title", title, (str, content), with-none: true)
   _check-label("clue.label", label)
-  themed("clue", _clue, arguments(title: title, label: label, body))
+  check-backdrop("clue.backdrop", backdrop)
+  themed("clue", _clue, arguments(title: title, label: label, body), backdrop: backdrop)
 }
 
 #let _handout(theme, title: none, label: none, body) = {
@@ -83,10 +87,11 @@
 // A document handed to the players (letter, poster, map…), numbered
 // automatically. The plain theme draws a dashed border to cut along.
 //   #handout(title: "The baron's letter")[My dear friend…]
-#let handout(title: none, label: none, body) = {
+#let handout(title: none, label: none, backdrop: auto, body) = {
   check-type("handout.title", title, (str, content), with-none: true)
   _check-label("handout.label", label)
-  themed("handout", _handout, arguments(title: title, label: label, body))
+  check-backdrop("handout.backdrop", backdrop)
+  themed("handout", _handout, arguments(title: title, label: label, body), backdrop: backdrop)
 }
 
 // --- Scene --------------------------------------------------------------------
@@ -155,12 +160,13 @@
 //   #timeline(title: "Before the adventure",
 //     ("−300 years", [The lich king is buried.]),
 //     ("Last week", [Graves are found open.]))
-#let timeline(title: none, ..events) = {
+#let timeline(title: none, backdrop: auto, ..events) = {
   check-type("timeline.title", title, (str, content), with-none: true)
   let events = events.pos()
   for e in events {
     assert(type(e) == array and e.len() == 2,
       message: "each timeline event must be a (when, what) pair, received: " + repr(e))
   }
-  themed("timeline", _timeline, arguments(title: title, events))
+  check-backdrop("timeline.backdrop", backdrop)
+  themed("timeline", _timeline, arguments(title: title, events), backdrop: backdrop, framed: false)
 }

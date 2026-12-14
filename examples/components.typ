@@ -25,18 +25,21 @@
 
 #npc(
   name: "Velka the Grey",
-  role: "Necromancer",
-  stats: (STR: 8, DEX: 12, CON: 10, INT: 17, WIS: 14, CHA: 11),
-  traits: ("Cunning", "Cowardly"),
-  fields: (Spells: [Raise dead, Fear]),
-)[She never fights in melee and flees at the first wound.]
+  subtitle: "Necromancer",
+  stats: (
+    Attributes: (STR: 8, DEX: 12, CON: 10, INT: 17, WIS: 14, CHA: 11),
+    Combat: (HP: 24, AC: 12, Initiative: "+1"),
+  ),
+)[
+  / Traits: Cunning, Cowardly
+  / Spells: Raise dead, Fear
+][She never fights in melee and flees at the first wound.]
 
 #stat-block(
   name: "Giant rat",
   subtitle: "Small beast",
   stats: (HP: 7, AC: 12, Speed: "30 ft"),
-  fields: (Attack: [Bite, 1d4 + disease]),
-)
+)[*Attack:* Bite, 1d4 + disease]
 
 = Tables
 

@@ -4,6 +4,7 @@
 #import "dice.typ": entry-weights, dice-ranges, entry-result
 #import "../i18n/i18n.typ": translate
 #import "../checks/tools.typ": check-type
+#import "../frames/backdrop.typ": check-backdrop
 
 // Common settings of all tables of a theme (also applied to plain `table`s by
 // the layouts): no lines, striped rows. With `header: true`, the first row is
@@ -38,14 +39,16 @@
 //     [10], [Easy], [15], [Hard],
 //   )
 // `breakable: false` keeps the whole table in one column or page.
-#let reference-table(title: none, columns: auto, header: none, align: auto, breakable: true, ..cells) = {
+#let reference-table(title: none, columns: auto, header: none, align: auto, breakable: true, backdrop: auto, ..cells) = {
   check-type("reference-table.title", title, (str, content), with-none: true)
   check-type("reference-table.header", header, (array,), with-none: true)
   assert(cells.named().len() == 0,
     message: "`reference-table` got unexpected arguments: " + cells.named().keys().join(", "))
+  check-backdrop("reference-table.backdrop", backdrop)
   let columns = if columns == auto and header != none { header.len() } else { columns }
   themed("reference-table", _reference-table,
-    arguments(title: title, columns: columns, header: header, align: align, breakable: breakable, cells.pos()))
+    arguments(title: title, columns: columns, header: header, align: align, breakable: breakable, cells.pos()),
+    backdrop: backdrop, framed: false)
 }
 
 #let _random-table(theme, dice: "1d6", title: none, breakable: false, entries) = {
@@ -66,11 +69,13 @@
 //     ("Rats", "Skeleton", (2, "Nothing"), "Ghoul", "The lich"))
 // An entry is a result, or `(weight, result)` to cover several faces.
 // The table is kept in one piece unless `breakable: true`.
-#let random-table(dice: "1d6", title: none, breakable: false, entries) = {
+#let random-table(dice: "1d6", title: none, breakable: false, backdrop: auto, entries) = {
   check-type("random-table.dice", dice, (str,))
   check-type("random-table.title", title, (str, content), with-none: true)
   check-type("random-table.entries", entries, (array,))
   let _ = entry-weights(dice, entries) // fails early with a clear message
   check-type("random-table.breakable", breakable, (bool,))
-  themed("random-table", _random-table, arguments(dice: dice, title: title, breakable: breakable, entries))
+  check-backdrop("random-table.backdrop", backdrop)
+  themed("random-table", _random-table, arguments(dice: dice, title: title, breakable: breakable, entries),
+    backdrop: backdrop, framed: false)
 }

@@ -37,10 +37,11 @@
 
 #npc(
   name: "A suspect",
-  role: "Innkeeper",
+  subtitle: "Innkeeper",
   stats: (Body: 2, Mind: 3, Soul: 1),
-  traits: ("Nervous", "Greedy"),
-)[What the suspect knows and hides (see @first-clue).]
+)[
+  / Traits: Nervous, Greedy
+][What the suspect knows and hides (see @first-clue).]
 
 #scene(title: "The hideout")
 

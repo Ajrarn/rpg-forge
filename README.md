@@ -29,9 +29,12 @@ Themed layouts for tabletop RPG supplements, scenarios and game master screens, 
 #callout(title: "Optional rule", kind: "rule")[...]   // kinds: note, tip, warning, rule
 #sidebar(title: "Legend")[...]
 
-#npc(name: "Velka", role: "Necromancer",
-  stats: (STR: 8, INT: 17), traits: ("Cunning",))[Notes…]
-#stat-block(name: "Giant rat", stats: (HP: 7), fields: (Attack: [Bite, 1d4]))
+// Statistics: one row of pairs, or several titled rows. Then any number of
+// free sections, each below a rule.
+#npc(name: "Velka", subtitle: "Necromancer",
+  stats: (Attributes: (STR: 8, INT: 17), Combat: (HP: 24)),
+)[/ Traits: Cunning, Cowardly][Notes…]
+#stat-block(name: "Giant rat", stats: (HP: 7))[*Attack:* Bite, 1d4]
 
 // Dice ranges are computed; (weight, result) covers several faces.
 #random-table(dice: "1d6", title: "Encounters",
@@ -148,6 +151,22 @@ separator after it. Change them with `ornaments.terms` (a dictionary, or a funct
   hanging-indent: 1.2em,                      // indent of the following lines
 ))))
 ```
+
+### Backdrop
+
+Over a busy page background (the darkness in the corners of `dark-sf`, for instance), a
+component can be drawn over a light, partly transparent backdrop. Every component accepts
+`backdrop`: `false` (none), `true` (white at 70%), an opacity such as `50%`, or a colour.
+Framed components get a backdrop in the shape of their frame.
+
+```typst
+#npc(name: "Velka", backdrop: true)[...]
+#callout(title: "Optional rule", backdrop: 85%)[...]
+```
+
+The default is `auto`: it follows the `backdrop` key of the theme, which is off unless you
+set it, e.g. `customize(themes.dark-sf, (backdrop: true))` for every component. A frame drawn
+with a `background` shape can give its backdrop the same shape with `backdrop-shape`.
 
 ### Customising a theme
 

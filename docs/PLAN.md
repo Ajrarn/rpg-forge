@@ -89,10 +89,9 @@ rpg-forge/
 
 #npc(
   name: "Velka la Grise",
-  role: "Nécromancienne",
+  subtitle: "Nécromancienne",
   stats: (FOR: 8, DEX: 12, INT: 17, PV: 24),
-  traits: ("Rusée", "Lâche"),
-)[Elle ne combat jamais au corps à corps.]
+)[/ Traits : Rusée, Lâche][Elle ne combat jamais au corps à corps.]
 
 #random-table(dice: "1d6", title: "Rencontres dans la crypte",
   ("Rats géants", "Squelette errant", "Rien", ...))
@@ -174,7 +173,7 @@ Résultat : un thème simple ne contient que des réglages, et un thème riche n
 | `callout(title, kind)` | Encadré générique (règle, conseil, avertissement) | ★★★ |
 | `sidebar` | Aparté ou digression, souvent pleine largeur | ★★★ |
 | `read-aloud` | Texte à lire aux joueurs | ★★★ |
-| `npc` | Fiche de PNJ : nom, rôle, caractéristiques libres, traits, notes | ★★★ |
+| `npc` | Fiche de PNJ : nom, sous-titre, blocs de caractéristiques libres, encarts libres | ★★★ |
 | `stat-block` | Bloc de caractéristiques générique (créature, véhicule…) | ★★★ |
 | `random-table(dice)` | Table aléatoire, plages de dés calculées automatiquement | ★★★ |
 | `reference-table` | Tableau de référence stylé (sert aussi aux écrans) | ★★★ |

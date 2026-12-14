@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `backdrop` on every component (and as a theme key for all of them): a light, partly transparent
+  background for readability over busy pages; frames can shape it with `backdrop-shape` (chamfers).
+- `npc` and `stat-block` are generic: `npc` takes `subtitle` (was `role`), `stats` may hold several titled
+  rows (`(Attributes: (STR: 8), Combat: (HP: 24))`), and `traits` / `fields` give way to free sections
+  (`#npc(...)[/ Traits: Cunning][Notes]`), each below a rule.
 - Themed term lists (`/ Term: description`): each theme styles the term and the separator, `ornaments.terms` to change them.
 - Package skeleton: `book` layout (A4, 1–3 columns, title page, table of contents, `full-width`).
 - Theme system: theme state, `customize()` with deep merge, theme validation, `plain` theme.

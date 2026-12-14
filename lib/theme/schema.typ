@@ -9,6 +9,9 @@
   frames: (dictionary,),
   ornaments: (dictionary,),
   components: (dictionary,),
+  // Default backdrop of every component: none, a bool, a ratio or a colour
+  // (see frames/backdrop.typ).
+  backdrop: (bool, ratio, color, type(none)),
 )
 
 // Keys every complete theme must define.
