@@ -62,10 +62,21 @@
     ornament("skyline", colors.ink.transparentize(88%), paper: paper.transparentize(40%), width: 100%)))
   place(top + left, _darkness(theme, 5.5cm, strength: 0.6))
   place(top + right, _darkness(theme, 4.5cm, strength: 0.6, mirror: true))
+}
+
+// The corners of the HUD border, `e` from the page edges, two corners cut.
+#let _hud-points(e: 0.8cm, cut: 0.9cm) = ((e + cut, e), (100% - e, e), (100% - e, 100% - e - cut),
+  (100% - e - cut, 100% - e), (e, 100% - e), (e, e + cut))
+
+// gm-screen: the backdrop fills the HUD border, cut corners included.
+#let _page-backdrop(theme, fill) = place(polygon(fill: fill, stroke: none, .._hud-points()))
+
+// The frame of the page, drawn over the backdrop of gm-screen panels.
+#let _page-border(theme) = {
+  let colors = theme.colors
   // HUD border: a halo under a thin bright line.
   let e = 0.8cm
-  let cut = 0.9cm
-  let pts = ((e + cut, e), (100% - e, e), (100% - e, 100% - e - cut), (100% - e - cut, 100% - e), (e, 100% - e), (e, e + cut))
+  let pts = _hud-points(e: e)
   place(polygon(stroke: 3pt + colors.accent.transparentize(82%), ..pts))
   place(polygon(stroke: 0.6pt + colors.primary, ..pts))
   // Bright segments near two corners.
@@ -159,6 +170,8 @@
   ),
   page: (
     background: _page-background,
+    border: _page-border,
+    backdrop-shape: _page-backdrop,   // gm-screen: the backdrop inside the frame
     margin: (x: 2.1cm, top: 2.5cm, bottom: 2.6cm),
     column-gutter: 0.9cm,
     header-rule: false,

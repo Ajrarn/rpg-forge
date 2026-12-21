@@ -4,6 +4,7 @@
 // Fonts (free, SIL Open Font License): Pirata One (titles), IM Fell English SC
 // (headings), Alegreya (body). When they are missing, Typst falls back to the
 // embedded fonts.
+#import "../../frames/backdrop.typ": page-backdrop-rect
 #import "../ornament.typ": recolor-svg, bullet
 
 #let ornament(name, color, ..args) = recolor-svg(read("assets/" + name + ".svg"), color, ..args)
@@ -42,6 +43,12 @@
   let rose = 5.2cm
   place(top + left, dx: cx - rose / 2, dy: cy - rose / 2, box(width: rose, height: rose,
     ornament("compass", colors.primary.transparentize(65%), paper: paper.lighten(20%), width: 100%)))
+}
+
+// The frame of the page, drawn over the backdrop of gm-screen panels.
+#let _page-border(theme) = {
+  let colors = theme.colors
+  let paper = _paper(theme)
   // Chequered border between two thin rules.
   let edge = 0.85cm
   let cell = 9pt
@@ -105,6 +112,8 @@
   ),
   page: (
     background: _page-background,
+    border: _page-border,
+    backdrop-shape: page-backdrop-rect(0.85cm),   // gm-screen: the backdrop inside the frame
     margin: (x: 2.2cm, top: 2.5cm, bottom: 2.5cm),
     column-gutter: 0.9cm,
     header-rule: false,

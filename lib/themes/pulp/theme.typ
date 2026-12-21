@@ -5,6 +5,7 @@
 // Fonts (free): Alfa Slab One (titles), Oswald (headings), Libre Baskerville
 // (body), all SIL Open Font License, and Special Elite (typewriter, Apache 2.0).
 // When they are missing, Typst falls back to the embedded fonts.
+#import "../../frames/backdrop.typ": page-backdrop-rect
 #import "../ornament.typ": recolor-svg, bullet
 #import "../../utils.typ": join-names
 #import "../../i18n/i18n.typ": translate
@@ -51,6 +52,11 @@
     ornament("x-mark", colors.primary.transparentize(65%), width: 100%)))
   place(top + left, dx: 15.6cm - 0.7cm, dy: 3.6cm - 1.1cm, rotate(-80deg, box(width: 1.4cm,
     ornament("plane", colors.secondary.transparentize(70%), paper: paper, width: 100%))))
+}
+
+// The frame of the page, drawn over the backdrop of gm-screen panels.
+#let _page-border(theme) = {
+  let colors = theme.colors
   // Double border.
   let edge = 0.8cm
   place(top + left, dx: edge, dy: edge,
@@ -147,6 +153,8 @@
   ),
   page: (
     background: _page-background,
+    border: _page-border,
+    backdrop-shape: page-backdrop-rect(0.8cm),   // gm-screen: the backdrop inside the frame
     margin: (x: 2.1cm, top: 2.5cm, bottom: 2.5cm),
     column-gutter: 0.9cm,
     header-rule: false,

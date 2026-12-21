@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- gm-screen `panel(backdrop:)`: a backdrop over the page decor, inside the frame of the page. Theme pages
+  are split into `background` (decor) and `border` (frame), with `backdrop-shape` for the panel backdrop.
 - `backdrop` on every component (and as a theme key for all of them): a light, partly transparent
   background for readability over busy pages; frames can shape it with `backdrop-shape` (chamfers).
 - `npc` and `stat-block` are generic: `npc` takes `subtitle` (was `role`), `stats` may hold several titled

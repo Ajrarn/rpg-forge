@@ -69,8 +69,21 @@
   body
 }
 
-// The page background of a theme (a function theme => content, or content).
-#let page-background(theme) = {
-  let bg = theme.page.background
-  if type(bg) == function { bg(theme) } else { bg }
+// The page background of a theme: `page.background`, then `page.border` (the
+// frame of the page). Each is a function theme => content, content, or none.
+// With a `backdrop` fill, the backdrop is drawn between the two, in the shape
+// given by `page.backdrop-shape` (a function (theme, fill) => content), or by
+// default as a rounded rectangle just outside the margins.
+#let page-background(theme, backdrop: none, margin: 1.5cm) = {
+  let layer(value) = if type(value) == function { value(theme) } else { value }
+  layer(theme.page.background)
+  if backdrop != none {
+    let shape = theme.page.at("backdrop-shape", default: none)
+    if shape != none { shape(theme, backdrop) } else {
+      let edge = calc.max(0pt, margin - 0.5cm)
+      place(top + left, dx: edge, dy: edge, rect(width: 100% - 2 * edge, height: 100% - 2 * edge,
+        radius: 4pt, fill: backdrop, stroke: none))
+    }
+  }
+  layer(theme.page.at("border", default: none))
 }

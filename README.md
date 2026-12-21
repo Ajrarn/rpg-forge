@@ -118,7 +118,9 @@ fonts, sizes and colours, it can define:
   tiny cap height, which squeezes table headers and badges);
 - `frames`: the boxes of each component (`callout`, `sidebar`, `read-aloud`, `stat-block`, `npc`,
   `clue`, `handout`), see [lib/frames/frame.typ](lib/frames/frame.typ);
-- `page`: `background`, `margin`, `column-gutter`, `header-rule`, `screen-margin`;
+- `page`: `background` (the decor), `border` (the frame of the page, drawn over panel backdrops),
+  `backdrop-shape` (a function `(theme, fill) => content` drawing a panel backdrop inside the frame),
+  `margin`, `column-gutter`, `header-rule`, `screen-margin`;
 - `ornaments`: `heading-rule`, `separator` (also used on the title page), `list-markers`, `enum-numbering`;
 - `components`: functions replacing the drawing of a component, e.g. `heading`, `title-page`,
   `location`, `timeline`… They receive the theme first, then the component arguments.
@@ -167,6 +169,16 @@ Framed components get a backdrop in the shape of their frame.
 The default is `auto`: it follows the `backdrop` key of the theme, which is off unless you
 set it, e.g. `customize(themes.dark-sf, (backdrop: true))` for every component. A frame drawn
 with a `background` shape can give its backdrop the same shape with `backdrop-shape`.
+
+On a GM screen, `panel` takes `backdrop` too (`auto` follows the theme key): the backdrop is
+drawn over the page decor but under the frame of the page, in its shape. The components of
+such a panel then skip their own backdrop, unless they ask for one explicitly.
+
+```typst
+#show: gm-screen.with(theme: customize(themes.dark-sf, (backdrop: true)))
+#panel(title: "Combat")[...]                 // backdrop from the theme
+#panel(title: "Maps", backdrop: false)[...]  // none on this panel
+```
 
 ### Customising a theme
 

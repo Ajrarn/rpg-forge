@@ -28,3 +28,12 @@
   else if type(value) == ratio { white.transparentize(100% - value) }
   else { value }
 }
+
+// Set by gm-screen panels drawn over a backdrop: components inside them then
+// skip their own backdrop, unless they ask for one explicitly.
+#let backdrop-covered = state("rpg-forge-backdrop-covered", false)
+
+// A page backdrop shape (`page.backdrop-shape` of a theme): a rectangle
+// `edge` from the edges of the page, e.g. inside a page border.
+#let page-backdrop-rect(edge, radius: 0pt) = (theme, fill) => place(top + left, dx: edge, dy: edge,
+  rect(width: 100% - 2 * edge, height: 100% - 2 * edge, radius: radius, fill: fill, stroke: none))

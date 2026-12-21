@@ -6,6 +6,7 @@
 // EB Garamond (body), all SIL Open Font License, and Special Elite
 // (typewriter, Apache 2.0). When they are missing, Typst falls back to the
 // embedded fonts.
+#import "../../frames/backdrop.typ": page-backdrop-rect
 #import "../ornament.typ": recolor-svg, bullet
 #import "../../utils.typ": join-names
 #import "../../i18n/i18n.typ": translate
@@ -34,6 +35,11 @@
     ornament("tentacle", colors.primary.transparentize(87%), paper: paper.transparentize(40%), width: 100%))
   place(bottom + left, dx: -0.6cm, dy: 0.4cm, tentacle(7cm))
   place(bottom + right, dx: 0.8cm, dy: 0.6cm, scale(x: -100%, reflow: true, tentacle(5.5cm)))
+}
+
+// The frame of the page, drawn over the backdrop of gm-screen panels.
+#let _page-border(theme) = {
+  let colors = theme.colors
   // Thin border.
   let edge = 0.9cm
   place(top + left, dx: edge, dy: edge,
@@ -125,6 +131,8 @@
   ),
   page: (
     background: _page-background,
+    border: _page-border,
+    backdrop-shape: page-backdrop-rect(0.9cm),   // gm-screen: the backdrop inside the frame
     margin: (x: 2.2cm, top: 2.5cm, bottom: 2.6cm),
     column-gutter: 0.9cm,
     header-rule: false,

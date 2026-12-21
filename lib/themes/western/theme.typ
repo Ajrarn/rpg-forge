@@ -3,6 +3,7 @@
 //
 // Fonts (free, SIL Open Font License): Rye (titles), Old Standard TT (body).
 // When they are missing, Typst falls back to the embedded fonts.
+#import "../../frames/backdrop.typ": page-backdrop-rect
 #import "../ornament.typ": recolor-svg, bullet
 
 #let ornament(name, color, ..args) = recolor-svg(read("assets/" + name + ".svg"), color, ..args)
@@ -17,6 +18,14 @@
   let star = 1.15cm
   place(rect(width: 100%, height: 100%, stroke: none,
     fill: gradient.radial(paper.lighten(30%), paper, paper.darken(10%), center: (45%, 40%), radius: 95%)))
+}
+
+// The frame of the page, drawn over the backdrop of gm-screen panels.
+#let _page-border(theme) = {
+  let colors = theme.colors
+  let paper = _paper(theme)
+  let edge = 0.9cm
+  let star = 1.15cm
   place(top + left, dx: edge, dy: edge,
     rect(width: 100% - 2 * edge, height: 100% - 2 * edge, stroke: 2.2pt + colors.secondary))
   place(top + left, dx: edge + 4pt, dy: edge + 4pt,
@@ -86,6 +95,8 @@
   ),
   page: (
     background: _page-background,
+    border: _page-border,
+    backdrop-shape: page-backdrop-rect(0.9cm),   // gm-screen: the backdrop inside the frame
     margin: (x: 2.2cm, top: 2.6cm, bottom: 2.6cm),
     column-gutter: 0.9cm,
     header-rule: false,

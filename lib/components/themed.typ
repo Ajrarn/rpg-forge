@@ -1,5 +1,5 @@
 #import "../theme/state.typ": get-theme
-#import "../frames/backdrop.typ": backdrop-fill
+#import "../frames/backdrop.typ": backdrop-fill, backdrop-covered
 
 // Renders the component `name` with the active theme.
 // If the theme defines `theme.components.<name>`, that function is used;
@@ -15,7 +15,10 @@
 // are drawn over a backdrop slightly larger than them.
 #let themed(name, default, args, backdrop: auto, framed: true) = context {
   let theme = get-theme()
-  let value = if backdrop == auto { theme.at("backdrop", default: none) } else { backdrop }
+  // Inside a gm-screen panel that already has a backdrop, `auto` adds none.
+  let value = if backdrop != auto { backdrop }
+    else if backdrop-covered.get() { none }
+    else { theme.at("backdrop", default: none) }
   let fill = backdrop-fill(value)
   let custom = theme.at("components", default: (:)).at(name, default: none)
   let render = if custom != none { custom } else { default }

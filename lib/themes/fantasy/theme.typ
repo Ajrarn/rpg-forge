@@ -3,6 +3,7 @@
 // Fonts (free, SIL Open Font License): Cinzel, Cinzel Decorative, EB Garamond.
 // When they are missing, Typst falls back to the embedded fonts.
 
+#import "../../frames/backdrop.typ": page-backdrop-rect
 #import "../ornament.typ": recolor-svg, bullet
 
 // Loads an SVG ornament of this theme, recoloured with `color`.
@@ -18,6 +19,13 @@
   let corner = 1.3cm
   place(rect(width: 100%, height: 100%, stroke: none,
     fill: gradient.radial(paper.lighten(35%), paper, paper.darken(8%), radius: 90%)))
+}
+
+// The frame of the page, drawn over the backdrop of gm-screen panels.
+#let _page-border(theme) = {
+  let accent = theme.colors.accent
+  let edge = 1cm       // distance between the border and the page edge
+  let corner = 1.3cm
   place(top + left, dx: edge, dy: edge,
     rect(width: 100% - 2 * edge, height: 100% - 2 * edge, stroke: 0.6pt + accent))
   place(top + left, dx: edge + 2.5pt, dy: edge + 2.5pt,
@@ -74,6 +82,8 @@
   ),
   page: (
     background: _page-background,
+    border: _page-border,
+    backdrop-shape: page-backdrop-rect(1cm),   // gm-screen: the backdrop inside the frame
     margin: (x: 2.2cm, top: 2.6cm, bottom: 2.6cm),
     column-gutter: 0.9cm,
     screen-margin: 1.8cm,   // gm-screen: clear of the corner flourishes

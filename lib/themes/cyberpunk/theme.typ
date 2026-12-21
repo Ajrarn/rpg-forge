@@ -6,6 +6,7 @@
 //
 // Printing: the dark page uses a lot of ink. `themes.cyberpunk-light` (light.typ)
 // is the same theme on white paper.
+#import "../../frames/backdrop.typ": page-backdrop-rect
 #import "../ornament.typ": recolor-svg, bullet
 #import "../../utils.typ": join-names
 #import "../../i18n/i18n.typ": translate
@@ -33,6 +34,11 @@
       place(line(start: (0pt, 0pt), end: (grid-cell, 0pt), stroke: 0.4pt + line-color))
       place(line(start: (0pt, 0pt), end: (0pt, grid-cell), stroke: 0.4pt + line-color))
     })))
+}
+
+// The frame of the page, drawn over the backdrop of gm-screen panels.
+#let _page-border(theme) = {
+  let colors = theme.colors
   let edge = 0.9cm
   let size = 1.1cm
   for (alignment, sx, sy, dx, dy) in (
@@ -132,6 +138,8 @@
   ),
   page: (
     background: _page-background,
+    border: _page-border,
+    backdrop-shape: page-backdrop-rect(0.9cm),   // gm-screen: the backdrop inside the frame
     margin: (x: 2cm, top: 2.4cm, bottom: 2.4cm),
     column-gutter: 0.8cm,
     screen-margin: 1.8cm,   // gm-screen: clear of the HUD brackets

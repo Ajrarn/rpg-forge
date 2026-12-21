@@ -15,8 +15,10 @@
 #import "../checks/check-gm-screen.typ": check-gm-screen, check-panel, check-cell
 #import "common.typ": themed-document, page-background
 #import "../theme/state.typ": theme-state
+#import "../frames/backdrop.typ": backdrop-fill, backdrop-covered, check-backdrop
 
 #let _debug-state = state("rpg-forge-screen-debug", false)
+#let _margin-state = state("rpg-forge-screen-margin", 1.5cm)
 #let _panel-counter = counter("rpg-forge-panel")
 #let _debug-color = rgb("#e4007c")
 
@@ -62,15 +64,25 @@
 
 // One panel of the screen, on its own page. `columns` and `rows` give the
 // number of equal tracks, or a list of track sizes (e.g. (1fr, 2fr)).
-#let panel(columns: 3, rows: 2, title: none, ..items) = {
+// `backdrop` (see frames/backdrop.typ) draws a light background over the page
+// decor, inside the frame of the page; `auto` follows the theme's `backdrop`
+// key. Components of a panel with a backdrop then skip their own, unless they
+// ask for one explicitly.
+#let panel(columns: 3, rows: 2, title: none, backdrop: auto, ..items) = {
   check-panel(columns, rows, title, items)
+  check-backdrop("panel.backdrop", backdrop)
+  let fill-of(theme) = backdrop-fill(if backdrop == auto { theme.at("backdrop", default: none) } else { backdrop })
   let cells = _collect-cells(items.pos())
   let columns = if type(columns) == int { (1fr,) * columns } else { columns }
   let rows = if type(rows) == int { (1fr,) * rows } else { rows }
 
-  page(context {
+  page(background: context {
+    let theme = theme-state.get()
+    page-background(theme, backdrop: fill-of(theme), margin: _margin-state.get())
+  }, context {
     _panel-counter.step()
     let theme = theme-state.get()
+    backdrop-covered.update(fill-of(theme) != none)
     let gutter = theme.page.column-gutter * 0.75
     let debug = _debug-state.get()
 
@@ -89,6 +101,7 @@
         if debug { place(tracks) }
         cells-grid
       }))
+    backdrop-covered.update(false)
   })
 }
 
@@ -137,6 +150,8 @@
   // Narrow cells read better without justification.
   set par(justify: false)
   _debug-state.update(debug)
+  // The default page backdrop sits just outside the margins.
+  _margin-state.update(if type(margin) == length { margin } else { theme.page.at("screen-margin", default: 1.5cm) })
 
   body
 }

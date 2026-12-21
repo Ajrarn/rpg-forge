@@ -4,6 +4,7 @@
 // Fonts (free, SIL Open Font License): Abril Fatface (titles), Playfair
 // Display (headings), Old Standard TT (body). When they are missing, Typst
 // falls back to the embedded fonts.
+#import "../../frames/backdrop.typ": page-backdrop-rect
 #import "../ornament.typ": recolor-svg, bullet
 #import "../../utils.typ": join-names
 #import "../../i18n/i18n.typ": translate
@@ -42,6 +43,12 @@
   place(rect(width: 100%, height: 100%, stroke: none,
     fill: gradient.radial(paper.lighten(30%), paper, paper.darken(12%), center: (50%, 40%), radius: 90%)))
   place(bottom + right, dx: 2.2cm, dy: 1.6cm, globe(5cm, 0.4pt + colors.primary.transparentize(85%)))
+}
+
+// The frame of the page, drawn over the backdrop of gm-screen panels.
+#let _page-border(theme) = {
+  let colors = theme.colors
+  let paper = _paper(theme)
   let edge = 0.85cm
   place(top + left, dx: edge, dy: edge,
     rect(width: 100% - 2 * edge, height: 100% - 2 * edge, stroke: 1.4pt + colors.primary))
@@ -148,6 +155,8 @@
   ),
   page: (
     background: _page-background,
+    border: _page-border,
+    backdrop-shape: page-backdrop-rect(0.85cm),   // gm-screen: the backdrop inside the frame
     margin: (x: 2.2cm, top: 2.6cm, bottom: 2.6cm),
     column-gutter: 0.9cm,
     header-rule: false,
