@@ -35,22 +35,25 @@
   place(rect(width: 100%, height: 100%, stroke: none,
     fill: gradient.radial(paper.lighten(25%), paper, paper.darken(14%), center: (40%, 35%), radius: 90%)))
   // Map grid: meridians and parallels every 3 cm.
-  for i in range(1, 7) {
+  for i in range(1, 20) {
     place(top + left, dx: i * 3cm, line(angle: 90deg, length: 100%, stroke: 0.3pt + colors.secondary.transparentize(88%)))
   }
-  for i in range(1, 10) {
+  for i in range(1, 20) {
     place(top + left, dy: i * 3cm, line(length: 100%, stroke: 0.3pt + colors.secondary.transparentize(88%)))
   }
-  // Flight route across the page, ending with a plane.
+  // Flight route across the page, ending with a plane. Positions are relative,
+  // measured on A4, so that the route fits any page.
+  let x(l) = l / 21cm * 100%
+  let y(l) = l / 29.7cm * 100%
   place(top + left, curve(
     stroke: (paint: colors.primary.transparentize(80%), thickness: 1.6pt, dash: (6pt, 5pt), cap: "round"),
-    curve.move((2.2cm, 26cm)),
-    curve.cubic((6cm, 20cm), (3cm, 13cm), (10cm, 11cm)),
-    curve.cubic(none, (17cm, 7cm), (15.6cm, 3.6cm)),
+    curve.move((x(2.2cm), y(26cm))),
+    curve.cubic((x(6cm), y(20cm)), (x(3cm), y(13cm)), (x(10cm), y(11cm))),
+    curve.cubic(none, (x(17cm), y(7cm)), (x(15.6cm), y(3.6cm))),
   ))
-  place(top + left, dx: 2.2cm - 0.35cm, dy: 26cm - 0.35cm, box(width: 0.7cm,
+  place(top + left, dx: x(2.2cm) - 0.35cm, dy: y(26cm) - 0.35cm, box(width: 0.7cm,
     ornament("x-mark", colors.primary.transparentize(65%), width: 100%)))
-  place(top + left, dx: 15.6cm - 0.7cm, dy: 3.6cm - 1.1cm, rotate(-80deg, box(width: 1.4cm,
+  place(top + left, dx: x(15.6cm) - 0.7cm, dy: y(3.6cm) - 1.1cm, rotate(-80deg, box(width: 1.4cm,
     ornament("plane", colors.secondary.transparentize(70%), paper: paper, width: 100%))))
 }
 

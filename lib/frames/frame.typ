@@ -23,6 +23,7 @@
 //   title-fill   : colour of the band ("bar") or of the title text ("inline")
 //   title-ink    : colour of the title text on the band ("bar")
 //   title-font   : font of the title
+//   title-size   : size of the title, or auto (1em on a bar, 1.1em inline)
 //   title-align  : alignment of the title
 //   title-case   : none or "upper"
 //   title-prefix : content shown before the title (e.g. "// "), or none
@@ -47,6 +48,7 @@
   title-fill: accent,
   title-ink: theme.colors.on-primary,
   title-font: theme.fonts.heading,
+  title-size: auto,
   title-align: start,
   title-case: none,
   title-prefix: none,
@@ -106,12 +108,12 @@
   let inner = {
     if has-bar {
       block(width: 100%, fill: s.title-fill, inset: s.inset, above: 0pt, below: 0pt, sticky: true,
-        align(s.title-align, text(font: s.title-font, top-edge: _title-edge(theme, s), fill: s.title-ink, weight: "bold", _title(s, title))))
+        align(s.title-align, text(font: s.title-font, top-edge: _title-edge(theme, s), fill: s.title-ink, weight: "bold", size: if s.title-size == auto { 1em } else { s.title-size }, _title(s, title))))
     }
     block(width: 100%, inset: s.inset, above: 0pt, below: 0pt, breakable: s.breakable, {
       if has-inline {
         block(width: 100%, below: 0.6em, sticky: true,
-          align(s.title-align, text(font: s.title-font, top-edge: _title-edge(theme, s), fill: s.title-fill, weight: "bold", size: 1.1em, _title(s, title))))
+          align(s.title-align, text(font: s.title-font, top-edge: _title-edge(theme, s), fill: s.title-fill, weight: "bold", size: if s.title-size == auto { 1.1em } else { s.title-size }, _title(s, title))))
       }
       body
     })

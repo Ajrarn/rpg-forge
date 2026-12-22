@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `paper` and `orientation` on `book` and `gm-screen`: any Typst paper or custom dimensions, portrait
+  or landscape (e.g. portrait GM screens). The page decors of `pulp` and `dark-sf` follow the page size.
+- Fixed: an `auto` row of a `panel` took the whole height of the page; it now follows its content.
+- `steampunk` theme: brass-pipe page border with a valve and a gauge, meshing cogwheels, screwed plates.
+- Frames: `title-size`.
+- gm-screen: some space between the title of a panel and its cells.
 - gm-screen `panel(backdrop:)`: a backdrop over the page decor, inside the frame of the page. Theme pages
   are split into `background` (decor) and `border` (frame), with `backdrop-shape` for the panel backdrop.
 - `backdrop` on every component (and as a theme key for all of them): a light, partly transparent

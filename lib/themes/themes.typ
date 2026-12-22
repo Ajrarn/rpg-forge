@@ -9,6 +9,7 @@
 #import "cthulhu/theme.typ": cthulhu
 #import "verne/theme.typ": verne
 #import "dark-sf/theme.typ": dark-sf
+#import "steampunk/theme.typ": steampunk
 
 #let themes = (
   plain: plain,
@@ -21,4 +22,5 @@
   cthulhu: cthulhu,
   verne: verne,
   dark-sf: dark-sf,
+  steampunk: steampunk,
 )

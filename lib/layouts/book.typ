@@ -3,6 +3,7 @@
 #import "../utils.typ": join-names, font-args
 #import "../checks/check-book.typ": check-book
 #import "common.typ": themed-document, page-background
+#import "paper.typ": check-paper, paper-args
 #import "../components/ornaments.typ": separator-ornament
 
 // Places `body` across all the columns of the page, at the top or bottom of
@@ -53,17 +54,20 @@
   columns: 1,
   title-page: true,
   toc: false,
+  paper: "a4",          // a paper name, or (width: 20cm, height: 25cm)
+  orientation: auto,    // "portrait", "landscape", or auto: as the paper is
   body,
 ) = {
   let authors = if type(authors) == array { authors } else { (authors,) }
   check-book(theme, title, subtitle, authors, date, lang, custom-i18n, columns, title-page, toc)
+  check-paper(paper, orientation)
 
   let colors = theme.colors
 
   set document(title: title, author: authors.filter(a => type(a) == str)) if type(title) == str
 
   set page(
-    paper: "a4",
+    ..paper-args(paper, orientation),
     margin: theme.page.margin,
     columns: columns,
     fill: colors.paper,

@@ -117,7 +117,10 @@
   set par(justify: false)
   place(top + left, dx: -2.2cm, dy: -2.6cm, _darkness(theme, 16cm))
   place(top + right, dx: 2.2cm, dy: -2.6cm, _darkness(theme, 12cm, mirror: true))
-  place(bottom + center, dy: 2.6cm, box(width: 21cm,
+  // The skyline spans the page, side margins included.
+  let margin = theme.page.margin
+  let side = if type(margin) == dictionary { margin.at("x", default: 2.1cm) } else { margin }
+  place(bottom + center, dy: 2.6cm, box(width: 100% + 2 * side,
     ornament("skyline", colors.ink.transparentize(70%), paper: _paper(theme).transparentize(30%), width: 100%)))
   align(horizon, {
     if info.title != none {

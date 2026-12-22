@@ -63,9 +63,24 @@ Locations, clues, handouts and scenes are numbered automatically; `location(numb
 restarts the count. Scenes are headings, so they appear in the table of contents.
 See [examples/scenario.typ](examples/scenario.typ).
 
+### Page size
+
+Both layouts accept `paper` (any Typst paper name such as `"a5"` or `"us-letter"`, or custom
+dimensions) and `orientation` (`"portrait"` or `"landscape"`):
+
+```typst
+#show: book.with(paper: "a5")
+#show: book.with(paper: (width: 20cm, height: 25cm))
+#show: gm-screen.with(orientation: "portrait")
+```
+
+The default is A4, portrait for `book` and landscape for `gm-screen`. Custom dimensions are used
+as given. Font sizes and margins do not change with the paper: on a small format, adjust them with
+`customize(theme, (sizes: (body: 9pt), page: (margin: (x: 1.6cm, top: 2cm, bottom: 2cm))))`.
+
 ### Game-master screen
 
-One landscape A4 page per panel. Each panel is a grid of cells holding any component.
+One page per panel, landscape A4 by default (see [Page size](#page-size)). Each panel is a grid of cells holding any component.
 
 ```typst
 #show: gm-screen.with(theme: themes.fantasy, panels: 3, debug: false)
@@ -78,12 +93,14 @@ One landscape A4 page per panel. Each panel is a grid of cells holding any compo
 ```
 
 - `columns` and `rows`: a number of equal tracks, or track sizes such as `(1fr, 2fr)`.
+  An `auto` row is as tall as its content, e.g. `rows: (auto, auto, 1fr)`.
 - `cell(colspan:, rowspan:, x:, y:, title:)`: `x` and `y` (from 0) place a cell explicitly.
 - Text is never shrunk: content that does not fit is cut off. With `debug: true`, the grid is drawn
   and overflowing cells are outlined in red with the missing height. A banner also shows when the
   number of panels differs from `panels`.
 
-See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ).
+See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ), and
+[examples/gm-screen-portrait.typ](examples/gm-screen-portrait.typ) for portrait panels.
 
 ### Themes
 
@@ -99,6 +116,7 @@ See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ).
 | `themes.cthulhu` | Cosmic horror: pale greenish paper, abyssal greens, tentacles rising from the page and curling in frame corners, eyes and suckers | [Grenze Gotisch](https://fonts.google.com/specimen/Grenze+Gotisch), [IM Fell English SC](https://fonts.google.com/specimen/IM+Fell+English+SC), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond), [Special Elite](https://fonts.google.com/specimen/Special+Elite) (Apache 2.0) |
 | `themes.verne` | Extraordinary voyages: ivory paper, deep-sea blue, copper and brass, riveted border and title rules, cogwheels, a faint globe | [Abril Fatface](https://fonts.google.com/specimen/Abril+Fatface), [Playfair Display](https://fonts.google.com/specimen/Playfair+Display), [Old Standard TT](https://fonts.google.com/specimen/Old+Standard+TT) |
 | `themes.dark-sf` | Dark science fiction: concrete-grey paper, ruins of a drowned city, tendrils of darkness in the corners, luminous cyan HUD lines, hexagon and shard bullets | [Oxanium](https://fonts.google.com/specimen/Oxanium), [Exo 2](https://fonts.google.com/specimen/Exo+2), [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) |
+| `themes.steampunk` | Smoke-stained paper framed by a brass pipe with a valve and a pressure gauge, meshing cogwheels, screwed plates, mahogany and verdigris, gauge and screw bullets | [Smythe](https://fonts.google.com/specimen/Smythe), [Alegreya](https://fonts.google.com/specimen/Alegreya), [Special Elite](https://fonts.google.com/specimen/Special+Elite) (Apache 2.0) |
 
 The cyberpunk page is dark and uses a lot of ink: `themes.cyberpunk-light` is the same theme on
 white paper, with deeper colours so that titles stay readable.
