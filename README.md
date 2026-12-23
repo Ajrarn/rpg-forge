@@ -104,6 +104,10 @@ See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ), and
 
 ### Themes
 
+To compare them, compile [examples/showcase-book.typ](examples/showcase-book.typ) (every component of a book)
+and [examples/showcase-gm-screen.typ](examples/showcase-gm-screen.typ) (a three-panel screen): each shows all the
+themes in one document.
+
 | Theme | Look | Fonts (free, OFL unless noted) |
 |---|---|---|
 | `themes.plain` | Sober, no image, cheap to print | Embedded in Typst |
@@ -139,7 +143,8 @@ fonts, sizes and colours, it can define:
 - `page`: `background` (the decor), `border` (the frame of the page, drawn over panel backdrops),
   `backdrop-shape` (a function `(theme, fill) => content` drawing a panel backdrop inside the frame),
   `margin`, `column-gutter`, `header-rule`, `screen-margin`;
-- `ornaments`: `heading-rule`, `separator` (also used on the title page), `list-markers`, `enum-numbering`;
+- `ornaments`: `heading-rule`, `separator` (also used on the title page), `list-markers`, `enum-numbering`,
+  `drop-cap-overhang` (for fonts with swashes: how far some initials are drawn beyond their width, in em, e.g. `(Q: 0.6)`);
 - `components`: functions replacing the drawing of a component, e.g. `heading`, `title-page`,
   `location`, `timeline`… They receive the theme first, then the component arguments.
 
@@ -177,6 +182,7 @@ separator after it. Change them with `ornaments.terms` (a dictionary, or a funct
 Over a busy page background (the darkness in the corners of `dark-sf`, for instance), a
 component can be drawn over a light, partly transparent backdrop. Every component accepts
 `backdrop`: `false` (none), `true` (white at 70%), an opacity such as `50%`, or a colour.
+For a theme with a dark page, such as `cyberpunk`, the backdrop is black instead of white.
 Framed components get a backdrop in the shape of their frame.
 
 ```typst

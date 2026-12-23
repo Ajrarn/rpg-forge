@@ -2,11 +2,19 @@
 #import "/lib/main.typ": *
 #import "/lib/frames/backdrop.typ": backdrop-fill, default-backdrop-opacity
 
-#assert.eq(backdrop-fill(none), none)
-#assert.eq(backdrop-fill(false), none)
-#assert.eq(backdrop-fill(true), white.transparentize(100% - default-backdrop-opacity))
-#assert.eq(backdrop-fill(40%), white.transparentize(60%))
-#assert.eq(backdrop-fill(red), red)
+#assert.eq(backdrop-fill(themes.plain, none), none)
+#assert.eq(backdrop-fill(themes.plain, false), none)
+#assert.eq(backdrop-fill(themes.plain, true), white.transparentize(100% - default-backdrop-opacity))
+#assert.eq(backdrop-fill(themes.plain, 40%), white.transparentize(60%))
+#assert.eq(backdrop-fill(themes.plain, red), red)
+
+// The backdrop is black for a theme with a dark page; a colour is kept as it is.
+#assert.eq(backdrop-fill(themes.cyberpunk, true), black.transparentize(100% - default-backdrop-opacity))
+#assert.eq(backdrop-fill(themes.cyberpunk, 40%), black.transparentize(60%))
+#assert.eq(backdrop-fill(themes.cyberpunk, red), red)
+#for theme in themes.values().filter(t => t.name != "cyberpunk") {
+  assert.eq(backdrop-fill(theme, 40%), white.transparentize(60%), message: theme.name)
+}
 
 // A theme can turn it on for every component.
 #let theme = customize(themes.dark-sf, (backdrop: 80%))

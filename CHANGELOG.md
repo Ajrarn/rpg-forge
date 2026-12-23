@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Examples: `showcase-book` and `showcase-gm-screen` show every component in every theme, in one document each.
+- Backdrops are black instead of white for themes with a dark page (`cyberpunk`), whose text is light.
+- Fixed: the tail or swash of a `drop-cap` (the `fantasy` A, Q, R…) no longer runs into the text, see `ornaments.drop-cap-overhang`.
 - `paper` and `orientation` on `book` and `gm-screen`: any Typst paper or custom dimensions, portrait
   or landscape (e.g. portrait GM screens). The page decors of `pulp` and `dark-sf` follow the page size.
 - Fixed: an `auto` row of a `panel` took the whole height of the page; it now follows its content.
@@ -39,7 +42,7 @@
 - Ornaments: `separator` (from `theme.ornaments.separator`) and `drop-cap`.
 - Themed title page: theme separator by default, or `components.title-page`; the cyberpunk theme has its own.
 - Fantasy and cyberpunk styles for clues, handouts and separators.
-- The starter template shows the main components.
+- The starter template shows every component, with the `fantasy` theme, and lists the available themes.
 - Themed lists: `ornaments.list-markers` (bullets per level, e.g. SVG images sized with `bullet`) and
   `ornaments.enum-numbering`. Gold lozenges for fantasy, neon arrow heads and "01" numbers for cyberpunk.
 - `cyberpunk-light` theme: the cyberpunk theme on white paper with deeper colours.

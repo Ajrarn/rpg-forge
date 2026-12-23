@@ -150,6 +150,14 @@
     ),
   ),
   ornaments: (
+    // Swashes of Cinzel Decorative, drawn beyond the width of the letter
+    // (xMax - advance width of the glyphs, in em).
+    drop-cap-overhang: (
+      A: 0.234, G: 0.271, K: 0.291, L: 0.526, M: 0.181, N: 0.213, Q: 0.636, R: 0.296,
+      U: 0.121, V: 0.251, W: 0.251, X: 0.145, Y: 0.041, Z: 0.361,
+      "À": 0.234, "Á": 0.234, "Â": 0.234, "Ã": 0.234, "Ä": 0.234, "Å": 0.234,
+      "Ñ": 0.213, "Ù": 0.121, "Ú": 0.121, "Û": 0.121, "Ü": 0.121, "Ý": 0.041,
+    ),
     heading-rule: false,
     separator: theme => box(width: 55%,
       ornament("divider", theme.colors.accent, paper: _paper(theme), width: 100%)),

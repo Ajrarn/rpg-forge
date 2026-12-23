@@ -19,7 +19,7 @@
   let value = if backdrop != auto { backdrop }
     else if backdrop-covered.get() { none }
     else { theme.at("backdrop", default: none) }
-  let fill = backdrop-fill(value)
+  let fill = backdrop-fill(theme, value)
   let custom = theme.at("components", default: (:)).at(name, default: none)
   let render = if custom != none { custom } else { default }
   let body = render(theme + (backdrop-fill: if framed { fill }), ..args)

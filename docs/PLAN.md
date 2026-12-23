@@ -63,7 +63,7 @@ rpg-forge/
 │   │   └── translations.typ
 │   └── checks/               # validation des paramètres, messages d'erreur clairs
 ├── template/main.typ         # modèle de départ (typst init)
-├── examples/                 # un fichier par fonctionnalité
+├── examples/                 # un fichier par fonctionnalité, showcase-* : tous les thèmes
 └── tests/                    # tytanic : behavior, visual, i18n, checks
 ```
 

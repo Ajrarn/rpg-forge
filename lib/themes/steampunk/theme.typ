@@ -250,6 +250,8 @@
     ),
   ),
   ornaments: (
+    // Legs of the Smythe letters, drawn beyond their width (in em).
+    drop-cap-overhang: (K: 0.09, R: 0.054),
     heading-rule: false,
     separator: _separator,
     // Bullets per nesting level: gauges, then screws, then a dash.

@@ -62,11 +62,21 @@
       set text(top-edge: "cap-height", bottom-edge: "baseline")
       range(lines).map(_ => [X]).join(linebreak())
     })).height
-  let letter-style(size) = text.with(font: theme.fonts.display, fill: theme.colors.primary,
-    size: size, top-edge: "bounds", bottom-edge: "baseline")
+  let letter-style(size, bottom: "baseline") = text.with(font: theme.fonts.display, fill: theme.colors.primary,
+    size: size, top-edge: "bounds", bottom-edge: bottom)
+  // The letter stands on the baseline of the last line. If it goes below (the
+  // tail of a Q, the swash of a decorative A), it may use half of the space
+  // between two lines; beyond that it is made smaller, not to touch the text.
   let unit = measure(letter-style(1em)(letter)).height
-  let cap = letter-style(1em * (lines-height / unit))(letter)
-  let cap-width = measure(cap).width + gap
+  let full = calc.max(unit, measure(letter-style(1em, bottom: "bounds")(letter)).height)
+  let room = par.leading.to-absolute() / 2
+  let scale = calc.min(lines-height / unit, (lines-height + room) / full)
+  let cap = letter-style(1em * scale)(letter)
+  // Some letters are drawn wider than the width they declare, which Typst
+  // cannot measure: the theme gives this overhang, in em of the letter.
+  let overhang = theme.at("ornaments", default: (:)).at("drop-cap-overhang", default: (:)).at(letter, default: 0)
+  let cap-width = measure(cap).width + calc.max(gap.to-absolute(),
+    (1em * scale * overhang).to-absolute() + gap.to-absolute() / 3)
   let narrow = size.width - cap-width
 
   // The number of pieces that fit next to the letter, in at most `lines` lines.

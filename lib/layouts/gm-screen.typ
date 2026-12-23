@@ -71,14 +71,14 @@
 // One panel of the screen, on its own page. `columns` and `rows` give the
 // number of equal tracks, or a list of track sizes (e.g. (1fr, 2fr)). An `auto`
 // row is as tall as its content.
-// `backdrop` (see frames/backdrop.typ) draws a light background over the page
+// `backdrop` (see frames/backdrop.typ) draws a light background (dark for a dark theme) over the page
 // decor, inside the frame of the page; `auto` follows the theme's `backdrop`
 // key. Components of a panel with a backdrop then skip their own, unless they
 // ask for one explicitly.
 #let panel(columns: 3, rows: 2, title: none, backdrop: auto, ..items) = {
   check-panel(columns, rows, title, items)
   check-backdrop("panel.backdrop", backdrop)
-  let fill-of(theme) = backdrop-fill(if backdrop == auto { theme.at("backdrop", default: none) } else { backdrop })
+  let fill-of(theme) = backdrop-fill(theme, if backdrop == auto { theme.at("backdrop", default: none) } else { backdrop })
   let cells = _collect-cells(items.pos())
   let columns = if type(columns) == int { (1fr,) * columns } else { columns }
   let rows = if type(rows) == int { (1fr,) * rows } else { rows }

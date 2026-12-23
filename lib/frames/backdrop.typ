@@ -1,12 +1,13 @@
-// Backdrop: a light, partly transparent background behind a component, so
-// that its text stays readable over a busy page background.
+// Backdrop: a partly transparent background behind a component, so that its
+// text stays readable over a busy page background. It is white, or black for
+// the themes with a dark page.
 //
 // Accepted values (the `backdrop` argument of components, or the `backdrop`
 // key of a theme for every component):
 //   auto          : (components only) follow the theme, off by default
 //   none or false : no backdrop
-//   true          : white at `default-backdrop-opacity`
-//   a ratio       : white at that opacity, e.g. 50%
+//   true          : white (or black) at `default-backdrop-opacity`
+//   a ratio       : white (or black) at that opacity, e.g. 50%
 //   a colour      : that colour, e.g. white.transparentize(40%)
 #import "../checks/tools.typ": check-type
 
@@ -21,11 +22,17 @@
   }
 }
 
-// The fill of a backdrop value, or none.
-#let backdrop-fill(value) = {
+// White, or black when the page of the theme is dark (its text is then light).
+#let _backdrop-base(theme) = {
+  let paper = theme.colors.paper
+  if type(paper) == color and oklab(paper).components().first() < 50% { black } else { white }
+}
+
+// The fill of a backdrop value for a theme, or none.
+#let backdrop-fill(theme, value) = {
   if value == none or value == false { none }
-  else if value == true { white.transparentize(100% - default-backdrop-opacity) }
-  else if type(value) == ratio { white.transparentize(100% - value) }
+  else if value == true { _backdrop-base(theme).transparentize(100% - default-backdrop-opacity) }
+  else if type(value) == ratio { _backdrop-base(theme).transparentize(100% - value) }
   else { value }
 }
 
