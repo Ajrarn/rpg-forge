@@ -16,7 +16,7 @@ keywords = [
 ]
 categories = [ "layout", "book", "fun" ]
 compiler = "0.15.0"
-exclude = [ ".gitignore", "tests", "docs", ".idea", "fonts" ]
+exclude = [ ".gitignore", "tests", "docs", ".idea", "fonts", "examples/*.pdf" ]
 disciplines = [ ]
 
 [template]

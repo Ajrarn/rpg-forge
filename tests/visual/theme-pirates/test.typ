@@ -1,3 +1,4 @@
-// Reference rendering of the main components with the pirates theme.
+// Reference rendering of every main component with the pirates theme.
+// Rendered with the fonts of fonts/ (tt run --font-path fonts).
 #import "/tests/compile-file.typ": compile-file
-#compile-file("/examples/theme-pirates.typ")
+#compile-file("/examples/components.typ", replace: (("theme: themes.plain", "theme: themes.pirates"),))

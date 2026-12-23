@@ -1,6 +1,8 @@
 .idea
 .DS_Store
 *.pdf
+# Shown in the README
+!examples/showcase-*.pdf
 
 # tytanic (temporary test files)
 tests/**/out/

@@ -1,3 +1,4 @@
-// Reference rendering of the main components with the verne theme.
+// Reference rendering of every main component with the verne theme.
+// Rendered with the fonts of fonts/ (tt run --font-path fonts).
 #import "/tests/compile-file.typ": compile-file
-#compile-file("/examples/theme-verne.typ")
+#compile-file("/examples/components.typ", replace: (("theme: themes.plain", "theme: themes.verne"),))

@@ -4,6 +4,25 @@ Themed layouts for tabletop RPG supplements, scenarios and game master screens, 
 
 > **Work in progress** — milestone M5 (scenario components), towards v0.1.0. See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
 
+## Showcase
+
+Every component in each of the 11 themes, ready to browse:
+
+| | PDF | Source |
+|---|---|---|
+| **Book**: title page, text, boxes, characters, tables, scenario | [showcase-book.pdf](examples/showcase-book.pdf) | [showcase-book.typ](examples/showcase-book.typ) |
+| **Game-master screen**: three panels per theme | [showcase-gm-screen.pdf](examples/showcase-gm-screen.pdf) | [showcase-gm-screen.typ](examples/showcase-gm-screen.typ) |
+
+[![A page of the starter template, with the fantasy theme](rpg-forge.png)](examples/showcase-book.pdf)
+
+Smaller examples, one per feature:
+
+- [components.typ](examples/components.typ): boxes, characters and tables;
+- [scenario.typ](examples/scenario.typ): scenes, locations, clues, handouts and timeline;
+- [gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ) and [gm-screen-portrait.typ](examples/gm-screen-portrait.typ):
+  game-master screens, landscape and portrait;
+- [book-french-custom-theme.typ](examples/book-french-custom-theme.typ): a book in French, with a customised theme.
+
 ## Quick start
 
 ```typst
@@ -104,9 +123,7 @@ See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ), and
 
 ### Themes
 
-To compare them, compile [examples/showcase-book.typ](examples/showcase-book.typ) (every component of a book)
-and [examples/showcase-gm-screen.typ](examples/showcase-gm-screen.typ) (a three-panel screen): each shows all the
-themes in one document.
+Compare them in the [showcase](#showcase).
 
 | Theme | Look | Fonts (free, OFL unless noted) |
 |---|---|---|
@@ -228,6 +245,15 @@ tt run --font-path fonts
 To compile a file by hand: `typst compile --root . --font-path fonts file.typ`
 (or set `TYPST_FONT_PATHS=fonts`). Visual references are rendered with these fonts
 and the embedded ones only, never with system fonts, so they are the same on every machine.
+
+After a change in a theme or a component, update the PDFs of the showcase:
+
+```bash
+for f in book gm-screen; do
+  sed 's|@local/rpg-forge:0.1.0|/lib/main.typ|' examples/showcase-$f.typ |
+    typst compile --root . --font-path fonts - examples/showcase-$f.pdf
+done
+```
 
 ## License
 

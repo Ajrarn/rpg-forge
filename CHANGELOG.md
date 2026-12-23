@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Examples: `showcase-book` and `showcase-gm-screen` show every component in every theme, in one document each.
+- Examples: `showcase-book` and `showcase-gm-screen` show every component in every theme, in one document each,
+  with their PDFs. They replace the `theme-*` examples.
 - Backdrops are black instead of white for themes with a dark page (`cyberpunk`), whose text is light.
 - Fixed: the tail or swash of a `drop-cap` (the `fantasy` A, Q, R…) no longer runs into the text, see `ornaments.drop-cap-overhang`.
 - `paper` and `orientation` on `book` and `gm-screen`: any Typst paper or custom dimensions, portrait
