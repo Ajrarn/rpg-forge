@@ -10,7 +10,7 @@
     title: th.name,
     lang: "en",
     columns: 2,
-    title-page: false,
+    title-page: true,
   )
   [
     = Boxes
