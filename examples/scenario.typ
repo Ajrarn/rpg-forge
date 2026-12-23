@@ -1,4 +1,4 @@
-#import "@local/rpg-forge:0.1.0": *
+#import "@preview/rpg-forge:1.0.0": *
 
 // Scenario components, lists and ornaments with the plain theme.
 #show: book.with(

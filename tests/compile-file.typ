@@ -1,6 +1,6 @@
 // Compiles a project file (example, template…) against the working copy.
 //
-// Example files import `@local/rpg-forge:<version>` and the template imports
+// The examples and the template import `@local/rpg-forge:<version>` or
 // `@preview/rpg-forge:<version>`. To avoid depending on an installed package,
 // we read the file, remove that import line and evaluate the rest with
 // everything exported by `/lib/main.typ` instead.

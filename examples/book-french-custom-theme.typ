@@ -1,4 +1,4 @@
-#import "@local/rpg-forge:0.1.0": *
+#import "@preview/rpg-forge:1.0.0": *
 
 // A French book with a customised plain theme and a custom label.
 #show: book.with(

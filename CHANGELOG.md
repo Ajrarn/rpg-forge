@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [1.0.0]
 
 - Examples: `showcase-book` and `showcase-gm-screen` show every component in every theme, in one document each,
   with their PDFs. They replace the `theme-*` examples.

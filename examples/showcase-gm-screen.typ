@@ -1,4 +1,4 @@
-#import "@local/rpg-forge:0.1.0": *
+#import "@preview/rpg-forge:1.0.0": *
 
 // Every built-in theme in one document: the same three-panel game-master
 // screen, set once per theme.

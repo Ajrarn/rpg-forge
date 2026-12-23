@@ -1,4 +1,4 @@
-#import "@local/rpg-forge:0.1.0": *
+#import "@preview/rpg-forge:1.0.0": *
 
 // A three-panel game-master screen with the fantasy theme.
 // Set `debug: true` to see the grid and the cells whose content does not fit.

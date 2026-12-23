@@ -1,4 +1,4 @@
-#import "@preview/rpg-forge:0.1.0": *
+#import "@preview/rpg-forge:1.0.0": *
 
 // This starter shows every component: keep what you need, delete the rest.
 //

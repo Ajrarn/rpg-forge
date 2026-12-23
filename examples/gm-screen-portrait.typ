@@ -1,4 +1,4 @@
-#import "@local/rpg-forge:0.1.0": *
+#import "@preview/rpg-forge:1.0.0": *
 
 // A game-master screen with portrait panels.
 // `paper` accepts any Typst paper name, or (width: 20cm, height: 25cm).

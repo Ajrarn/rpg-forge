@@ -1,5 +1,5 @@
 // rpg-forge: public API. Everything exported here is available with
-//   #import "@preview/rpg-forge:0.1.0": *
+//   #import "@preview/rpg-forge:1.0.0": *
 
 // Layouts
 #import "layouts/book.typ": book, full-width

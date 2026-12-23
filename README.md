@@ -2,31 +2,29 @@
 
 Themed layouts for tabletop RPG supplements, scenarios and game master screens, in your language.
 
-> **Work in progress** — milestone M5 (scenario components), towards v0.1.0. See [docs/PLAN.md](docs/PLAN.md) for the design (in French).
-
 ## Showcase
 
 Every component in each of the 11 themes, ready to browse:
 
 | | PDF | Source |
 |---|---|---|
-| **Book**: title page, text, boxes, characters, tables, scenario | [showcase-book.pdf](examples/showcase-book.pdf) | [showcase-book.typ](examples/showcase-book.typ) |
-| **Game-master screen**: three panels per theme | [showcase-gm-screen.pdf](examples/showcase-gm-screen.pdf) | [showcase-gm-screen.typ](examples/showcase-gm-screen.typ) |
+| **Book**: title page, text, boxes, characters, tables, scenario | [showcase-book.pdf](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/showcase-book.pdf) | [showcase-book.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/showcase-book.typ) |
+| **Game-master screen**: three panels per theme | [showcase-gm-screen.pdf](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/showcase-gm-screen.pdf) | [showcase-gm-screen.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/showcase-gm-screen.typ) |
 
-[![A page of the starter template, with the fantasy theme](rpg-forge.png)](examples/showcase-book.pdf)
+[![A page of the starter template, with the fantasy theme](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/rpg-forge.png?raw=true)](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/showcase-book.pdf)
 
 Smaller examples, one per feature:
 
-- [components.typ](examples/components.typ): boxes, characters and tables;
-- [scenario.typ](examples/scenario.typ): scenes, locations, clues, handouts and timeline;
-- [gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ) and [gm-screen-portrait.typ](examples/gm-screen-portrait.typ):
+- [components.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/components.typ): boxes, characters and tables;
+- [scenario.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/scenario.typ): scenes, locations, clues, handouts and timeline;
+- [gm-screen-fantasy.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/gm-screen-fantasy.typ) and [gm-screen-portrait.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/gm-screen-portrait.typ):
   game-master screens, landscape and portrait;
-- [book-french-custom-theme.typ](examples/book-french-custom-theme.typ): a book in French, with a customised theme.
+- [book-french-custom-theme.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/book-french-custom-theme.typ): a book in French, with a customised theme.
 
 ## Quick start
 
 ```typst
-#import "@preview/rpg-forge:0.1.0": *
+#import "@preview/rpg-forge:1.0.0": *
 
 #show: book.with(
   theme: themes.plain,
@@ -61,7 +59,7 @@ Smaller examples, one per feature:
 #reference-table(title: "Difficulties", header: ("DC", "Task"), [10], [Easy], [15], [Hard])
 ```
 
-Supported dice: `dX`, `NdX` (`1d6`, `2d6`, `d100`…) and `d66`. See [examples/components.typ](examples/components.typ).
+Supported dice: `dX`, `NdX` (`1d6`, `2d6`, `d100`…) and `d66`. See [examples/components.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/components.typ).
 
 ### Scenario components and ornaments
 
@@ -80,7 +78,7 @@ See @ossuary and @footprints.                    // "Location 1", "Clue 1" (tran
 
 Locations, clues, handouts and scenes are numbered automatically; `location(number: 7)`
 restarts the count. Scenes are headings, so they appear in the table of contents.
-See [examples/scenario.typ](examples/scenario.typ).
+See [examples/scenario.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/scenario.typ).
 
 ### Page size
 
@@ -118,8 +116,8 @@ One page per panel, landscape A4 by default (see [Page size](#page-size)). Each 
   and overflowing cells are outlined in red with the missing height. A banner also shows when the
   number of panels differs from `panels`.
 
-See [examples/gm-screen-fantasy.typ](examples/gm-screen-fantasy.typ), and
-[examples/gm-screen-portrait.typ](examples/gm-screen-portrait.typ) for portrait panels.
+See [examples/gm-screen-fantasy.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/gm-screen-fantasy.typ), and
+[examples/gm-screen-portrait.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/examples/gm-screen-portrait.typ) for portrait panels.
 
 ### Themes
 
@@ -145,18 +143,18 @@ white paper, with deeper colours so that titles stay readable.
 A Typst package cannot ship fonts: install them on your computer, or upload them
 to your project on typst.app. Missing fonts fall back to the fonts embedded in Typst.
 
-The repository contains these fonts in [fonts/](fonts/) (TTF, some of them variable,
+The repository contains these fonts in [fonts/](https://github.com/Ajrarn/rpg-forge/tree/1.0.0/fonts) (TTF, some of them variable,
 each family with its license: `OFL.txt`, or `LICENSE.txt` for Special Elite). They are not part of the published package.
 
 ### Writing a theme
 
-A theme is a dictionary (see [lib/themes/plain/theme.typ](lib/themes/plain/theme.typ)). Besides
+A theme is a dictionary (see [lib/themes/plain/theme.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/lib/themes/plain/theme.typ)). Besides
 fonts, sizes and colours, it can define:
 
 - `fonts.top-edge`: for fonts with wrong metrics, e.g. `(heading: "bounds")` (Rye declares a
   tiny cap height, which squeezes table headers and badges);
 - `frames`: the boxes of each component (`callout`, `sidebar`, `read-aloud`, `stat-block`, `npc`,
-  `clue`, `handout`), see [lib/frames/frame.typ](lib/frames/frame.typ);
+  `clue`, `handout`), see [lib/frames/frame.typ](https://github.com/Ajrarn/rpg-forge/blob/1.0.0/lib/frames/frame.typ);
 - `page`: `background` (the decor), `border` (the frame of the page, drawn over panel backdrops),
   `backdrop-shape` (a function `(theme, fill) => content` drawing a panel backdrop inside the frame),
   `margin`, `column-gutter`, `header-rule`, `screen-margin`;
@@ -250,7 +248,7 @@ After a change in a theme or a component, update the PDFs of the showcase:
 
 ```bash
 for f in book gm-screen; do
-  sed 's|@local/rpg-forge:0.1.0|/lib/main.typ|' examples/showcase-$f.typ |
+  sed 's|@preview/rpg-forge:1.0.0|/lib/main.typ|' examples/showcase-$f.typ |
     typst compile --root . --font-path fonts - examples/showcase-$f.pdf
 done
 ```

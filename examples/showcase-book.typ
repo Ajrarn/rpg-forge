@@ -1,4 +1,4 @@
-#import "@local/rpg-forge:0.1.0": *
+#import "@preview/rpg-forge:1.0.0": *
 
 // Every built-in theme in one document: the same short supplement, with all the
 // components of the book layout, set once per theme.
