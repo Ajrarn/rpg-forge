@@ -3,7 +3,7 @@
 // A three-panel game-master screen with the fantasy theme.
 // Set `debug: true` to see the grid and the cells whose content does not fit.
 #show: gm-screen.with(
-  theme: themes.cthulhu,
+  theme: themes.fantasy,
   title: "The Lich King's Crypt — GM screen",
   panels: 3,
   lang: "en",

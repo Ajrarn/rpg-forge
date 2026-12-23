@@ -1,4 +1,4 @@
-#import "@preview/rpg-forge:0.1.0": *
+#import "@local/rpg-forge:0.1.0": *
 
 // Try another look: themes.fantasy or themes.cyberpunk (their fonts are listed
 // in the rpg-forge README; upload them to your project on typst.app).

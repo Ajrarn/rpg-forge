@@ -22,3 +22,6 @@
 // Internationalisation
 #import "i18n/i18n.typ": translate, update-translation
 #import "i18n/translations.typ": i18n-words
+
+// Utils
+#import "utils.typ": dict-values

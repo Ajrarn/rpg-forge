@@ -32,3 +32,6 @@
   font: theme.fonts.at(role),
   top-edge: theme.fonts.at("top-edge", default: (:)).at(role, default: "cap-height"),
 )
+
+// convert dictionary to list
+#let dict-values(d) = d.keys().map(k => d.at(k))
